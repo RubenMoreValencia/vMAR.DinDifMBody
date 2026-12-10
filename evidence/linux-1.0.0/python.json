@@ -1,0 +1,26 @@
+{
+  "binaries": {
+    "cinestart": "3a85f89d5af373b5e1e65d461b81296717af5ccb970bbaaa15ec0d90052e5e56",
+    "dindifmbody": "3b0bbf60848f482f856cc30336ba4d58158394d8f79d86ba6888b1ec4a54076d",
+    "geoalgspa": "a39947d45c267da0da515b1524ce62de1ac686c117897e53a7152a44b2985ac8",
+    "numalg": "bf3ebd95bd7fff9470722cdc4066035eab9e36b5be6af7a4fece58a1c173ec51"
+  },
+  "logs": {
+    "labs-python.log": "0d9e11d66bcccde5db7546f00ac268165da385527cd4321732e91c2dda868ee7",
+    "python-3d-oracle.log": "cf2fa6d3a5eca8d9c5023812a69d90d84612610d5d9314abffa2cfaf4cd94921",
+    "python-energy-3d-oracle.log": "ed198df1690a5b2398a17c957fc756ad4950640626fc30963f66ee544a825215",
+    "python-energy-oracle.log": "7acc173d76a5ae2eb7a7f0ba00e0173174376cdf562560ff3b7fe1a934402027",
+    "python-forward-3d-oracle.log": "c718146bffb55e66e3b88c0f4d547f7ee5ce53d4d99cdd328256eb275bb60042",
+    "python-forward-oracle.log": "3be7481a84984caf6229e48a12fe007985010f8716b94d2bf9ed90fceabdaae3",
+    "python-inverse-oracle.log": "13686fe345c449bb962c0047e762a083fc811ce39ad6633fba35b46d3d8c3348",
+    "python-mass-3d-oracle.log": "171d1fb8bbbe0b2ceac0b8bc91e64f82055242e30e4e5bd93e8b50a8d0fc8b76",
+    "python-mass-oracle.log": "1313db27c7dbd5d0ecd3efceb883c26abf1b735da055a36598f57691380337f3",
+    "python-oracle.log": "02ddf89cfd150b467035ef03c90a0cfc4bff8f6b6cf1402dc09af9be53a2c8be",
+    "python-pytest.log": "a9d6d14a506d6738a647f54e202f4c1f7b139d361e78b0825c467afbaec35832",
+    "python-trajectory-3d-oracle.log": "d850443a1b19f14b68e0b66ec5b3181dd5d5bb9d64667c4da5cc1178136f44f0",
+    "python-trajectory-oracle.log": "5d2f3ad2fe1434cc0970869fcba7e62ecb3748de4d81cd1cc7cf90dceb7935e4",
+    "trajectory-study.csv": "d75af465d0dda363f71e27a051100d05d5bcdab3c865e0390f4e2c9d0062ae67"
+  },
+  "stage": "python",
+  "version": "1.0.0"
+}

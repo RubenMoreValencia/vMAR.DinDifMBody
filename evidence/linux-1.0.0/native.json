@@ -1,0 +1,19 @@
+{
+  "binaries": {
+    "cinestart": "3a85f89d5af373b5e1e65d461b81296717af5ccb970bbaaa15ec0d90052e5e56",
+    "dindifmbody": "3b0bbf60848f482f856cc30336ba4d58158394d8f79d86ba6888b1ec4a54076d",
+    "geoalgspa": "a39947d45c267da0da515b1524ce62de1ac686c117897e53a7152a44b2985ac8",
+    "numalg": "bf3ebd95bd7fff9470722cdc4066035eab9e36b5be6af7a4fece58a1c173ec51"
+  },
+  "logs": {
+    "benchmark-forward.csv": "25bb99815e700fe420ad9a8f5966f788c33855e16bb5340b509ddc3faf12916f",
+    "consumer.log": "f010e0cf90fcb318ace45c62d8af1b53c04afcbb93e01f9f39d81a382741d309",
+    "ctest.log": "d1fbe51099e586e3b82d108198c7bb9b1c4281df87fd0775fcc8f4ffe6a4a7b7",
+    "san-ctest.log": "fc818634f054c349122145519d0ba3b7386185d58a89626072514dd6665df984",
+    "source-lock.log": "4a9c7c6bda21a81e59d569d96c9d93f45e82dbeb735199efad350641649e2f3d",
+    "symbols.log": "bb2a8c2b775766839bbf85ef1b37cb642b3331c81479da218c0174c8844d3b64",
+    "vmar-core-lock.log": "32fce3515c7a01e10515c0a29331667ed0e053e0085986f36c5df30bfd141565"
+  },
+  "stage": "native",
+  "version": "1.0.0"
+}

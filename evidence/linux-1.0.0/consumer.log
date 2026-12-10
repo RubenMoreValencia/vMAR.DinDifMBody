@@ -1,0 +1,6 @@
+PHY-14 PASS Izz=1.48 reference=1.48 nq=1
+RNEA consumer PASS tau=18.656 reference=18.656 root_Fy=22.82
+MASS consumer PASS M=1.48 G=15.696 external=3 reconstructed_tau=15.656
+FWD consumer PASS a_crba=2 a_aba=2 reference=2 residual=1.1346172964999044e-16
+ENE consumer PASS T=2.96 dE=37.312 P=37.312 balance=3.5527136788005009e-15
+DIF consumer PASS q=1 v=2 W=4 balance=0

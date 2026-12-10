@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.zip binary
+evidence/linux-1.0.0/** -text

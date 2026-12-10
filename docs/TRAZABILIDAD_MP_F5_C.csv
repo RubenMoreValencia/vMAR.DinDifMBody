@@ -1,0 +1,18 @@
+control,capacidad,evidencia,criterio
+MASS-01,pendulo escalar,tests/test_operators.c,M=1.48 G=15.696
+MASS-02,matriz RR,tests/test_operators.c,analitica simetria SPD
+MASS-03,prismatica,tests/test_operators.c,M=m
+MASS-04,RP y sesgo,tests/test_operators.c,formula Lagrange
+MASS-05,ramas y fijas,tests/test_operators.c,acoplamiento nulo entre ramas
+MASS-06,masa puntual singular,tests/test_operators.c,M=0 aceptada
+MASS-07,carga externa y gravedad,tests/test_operators.c,signo positivo de carga aplicada
+MASS-08,reconstruccion dinamica,tests/test_operators.c,M*a+h-ext coincide RNEA
+MASS-09,capacidad,tests/test_operators.c,256 cuerpos 65025 entradas analiticas
+MASS-10,raiz fija,tests/test_operators.c,nv=0
+MASS-11,atomicidad e invalidos,tests/test_operators.c,salida intacta
+MASS-12,transporte y permutacion,tests/test_operators.c,capacidad y orden
+C-PY1,contraste planar,reference/oracle_operators_python.py,300 casos 7800 componentes 2e-11
+C-PY2,contraste cartesiano 3D,reference/oracle_operators_3d.py,120 casos 8160 componentes 2e-11
+C-R,contraste planar R,reference/oracle_operators_R.R,300 casos 7800 componentes 2e-11
+C-CONSUMER,consumidor instalado,examples/consumer_operators.c,M=1.48 tau=15.656
+C-BENCH,rendimiento comparativo,benchmarks/operators.c,5 tamanos ambos metodos

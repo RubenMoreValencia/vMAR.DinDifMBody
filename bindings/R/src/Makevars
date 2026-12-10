@@ -1,0 +1,2 @@
+PKG_CPPFLAGS = -I"$(VMAR_PREFIX)/include"
+PKG_LIBS = -L"$(VMAR_PREFIX)/lib" -lvmar_dindifmbody -Wl,-rpath,"$(VMAR_PREFIX)/lib"

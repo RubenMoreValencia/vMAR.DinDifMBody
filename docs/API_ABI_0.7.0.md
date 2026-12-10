@@ -1,0 +1,13 @@
+> Documento histórico. Para la versión activa, consulte [API/ABI 1.0.0](API_ABI_1.0.0.md). Las firmas se mantienen; los identificadores ABI anteriores no son vigentes.
+
+# API/ABI 0.7.0 (700)
+Se conservan las firmas públicas de 0.6.0. ABI int=700. No mezclar consumidores antiguos con la biblioteca 0.7.0. Nuevas firmas en `include/vmar_dindifmbody/trajectory.h`: `vmar_dmb_field`, `vmar_dmb_trajectory`, `vmar_dmb_trajectory_flat`. La fuente original del integrador se compila con visibilidad privada, no se añade API pública vMAR al contrato DinDifMBody. Longitudes en elementos, salida row-major, búferes disjuntos. El modelo C debe haber sido validado por `vmar_dmb_build`. `field`: salida de 2*nv `[v,a]` si única, estado 10 si no única/incompatible/no resuelta. `trajectory`: capacidad (steps+1)*(18+3*nv), toda la salida atómica. El diagnóstico dinámico incluye clasificación 0 única,1 no única,2 incompatible,3 no resuelta, -1 si no llegó a resolver, intervalo base cero o -1, y código del integrador original (0 OK, 5 fallo de campo). La función plana usa el transporte previo, diag[8] = body/entry/cin/geo/numalg/step/solution/integrator. Métodos dinámicos 0 CRBA,1 ABA; integrador 1 Euler,2 RK4. tau: nv o steps*nv, ext: 0, 6*n o steps*6*n. No se retienen punteros. 
+
+## Filas
+`time, q[0:nv], v[0:nv], a[0:nv], kinetic, kinetic_matrix, potential, total, dkinetic, dpotential, dtotal, joint_power, external_power, gravity_power, balance, balance_scaled, kinetic_scaled, joint_work, external_work, work_balance, work_balance_scaled`. `time` en segundos, q/a/v en unidades SI por tipo; energía y trabajo J, tasas/potencias W; escalados adimensionales. Entrada q/v sin trabajos previos; acumulación desde t0. Reporte usa límite izquierdo de cargas en filas posteriores a la inicial.
+
+## R
+`campo_diferencial()` retorna diagnóstico de `dinamica_directa()` y `derivada` c(v,a) o NULL. `integrar_trayectoria()` retorna data.frame (tiempo, q1.., v1.., a1.., 13 nombres energéticos anteriores, W_articular,W_externa,balance_trabajo,balance_trabajo_escalado). tau vector o matriz pasos × nv; externas NULL, n × 6 o array n × 6 × pasos. No solución única: error status=10 con diagnóstico. `metodo="aba"`, `integrador="rk4"`, `paso=.01`, `pasos=100L`. Documentación fuente roxygen2; Rd candidatos hasta regeneración local.
+
+## Python
+`Engine.field()` devuelve forward más derivative o None. `Engine.trajectory()` devuelve dict columns/rows, mismas columnas inglesas que C. tau constante o secuencia steps × nv; external constante n × 6 o secuencia steps × n × 6. step, steps, t0, method, integrator. PhysicalError contiene status y detalle si falla. No fallback matemático.

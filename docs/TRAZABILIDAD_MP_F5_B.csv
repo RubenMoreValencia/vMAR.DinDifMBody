@@ -1,0 +1,15 @@
+control,alcance,implementacion,prueba,criterio
+B01,regresion fisica,physical.c,PHY-1..PHY-13,13 PASS
+B02,gravedad e inercia,inverse.c,RNEA-1 RNEA-2,analitico
+B03,acoplamiento RR e RP,inverse.c,RNEA-3 RNEA-5,analitico
+B04,prismatica,inverse.c,RNEA-4,analitico
+B05,ramas y fijas,inverse.c,RNEA-6,propagacion
+B06,cargas externas e invariancia,inverse.c,RNEA-7 RNEA-8,analitico
+B07,capacidad y raiz,inverse.c,RNEA-9 RNEA-10,256 cuerpos y nq cero
+B08,errores y transporte,physical.c inverse.c,RNEA-11 RNEA-12,salida atomica
+B09,consumidor instalado,examples/consumer_inverse.c,consumer_inverse,tau 18.656
+B10,oraculo planar,reference/oracle_inverse_python.py,300 casos 600 esfuerzos,2e-11 escalado
+B11,oraculo 3D,reference/oracle_inverse_3d.py,120 casos 5520 componentes,2e-11 escalado
+B12,oraculo R,reference/oracle_inverse_R.R,300 casos 600 esfuerzos,2e-11 escalado
+B13,interoperabilidad R,reference/run_in_RStudio.R,R CMD check y roxygen2,Status OK
+B14,consolidacion,scripts/receipts.py,recibos native R python,huellas iguales

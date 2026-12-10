@@ -1,0 +1,16 @@
+requisito,hito,implementacion,prueba,referencia,criterio
+F5-S,perfil,src/physical.c,tests/test_physical.c,docs/SPEC_MP_F5_A.md,arbol valido y propiedades fisicas
+A,representacion,src/physical.c,PHY-1 a PHY-13,reference/oracle_python.py,2e-12 escalado y atomicidad
+B,dinamica inversa,src/inverse.c,RNEA-1 a RNEA-12,reference/oracle_inverse_python.py y oracle_inverse_3d.py,2e-11 escalado
+C,masa y sesgo,src/operators.c,MASS-1 a MASS-12,reference/oracle_operators_python.py y oracle_operators_3d.py,2e-11 escalado y reconstruccion
+D,dinamica directa,src/forward.c,FWD-1 a FWD-13,reference/oracle_forward_python.py y oracle_forward_3d.py,2e-10 escalado y diagnostico
+E,energia y potencia,src/energy.c,ENE-1 a ENE-12,reference/oracle_energy_python.py y oracle_energy_3d.py,2e-10 escalado y deteccion de desequilibrio
+F,campo e integracion,src/trajectory.c y vendor/vmar-core,DIF-1 a DIF-12,reference/oracle_trajectory_python.py y oracle_trajectory_3d.py,2e-10 escalado y convergencia
+F,estudio temporal,reference/study_trajectory.py,trajectory-study.csv,docs/SPEC_MP_F5_F.md,refinamientos RK4 >10 en ultimos dos
+FINAL-01,identidad de nucleo,src y tests,comparacion con 0.7.0,docs/AUDITORIA_FINAL.md,fuentes cientificas identicas
+FINAL-02,ABI y dependencias,include y CMake,scripts/receipts.py,docs/API_ABI_1.0.0.md,ABI 1000 y 16 simbolos
+FINAL-03,interoperabilidad,bindings y examples/installed,scripts/validar.sh,reference/run_in_RStudio.R,recibos native R Python
+FINAL-04,laboratorios,examples/labs/run_labs.py y run_labs.R,LAB-01 a LAB-06,examples/labs/README.md,6 PASS por lenguaje
+FINAL-05,documentacion,bindings/R/R y docs,scripts/sync_r_docs.py,reference/run_in_RStudio.R,7 Rd y NAMESPACE regenerados tras R check
+FINAL-06,distribucion,SHA256SUMS,verificacion de manifiesto,docs/PUBLICACION.md,sin binarios ni historicos de despliegue
+FINAL-07,publicacion,GitHub Desktop,revision del autor,docs/PUBLICACION.md,accion exclusiva del investigador

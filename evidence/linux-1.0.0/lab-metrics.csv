@@ -1,0 +1,10 @@
+lab,metric,value
+LAB-01,max_work_residual_h0.02,8.499169830145092e-07
+LAB-01,max_work_residual_h0.01,3.5294644540329045e-08
+LAB-02,prescribed_states,41
+LAB-03,max_work_residual,3.7621816773025785e-10
+LAB-04,max_work_residual,4.440892098500626e-15
+LAB-04,root_local_Fx,49.43
+LAB-05,singular_rejections,2
+LAB-06,joint_work,4.746905236414132
+LAB-06,max_work_residual,6.810714126004314e-08

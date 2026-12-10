@@ -1,0 +1,16 @@
+control,capacidad,evidencia,criterio
+DIF-01,Campo,tests/test_trajectory.c,derivada v y a
+DIF-02,Prismática,tests/test_trajectory.c,solución exacta
+DIF-03,Convergencia,tests/test_trajectory.c y reference/study_trajectory.py,refinamiento de paso
+DIF-04,Conservación,tests/test_trajectory.c,desviación temporal acotada para escenario
+DIF-05,RR,tests/test_trajectory.c,ABA CRBA trayectorias equivalentes
+DIF-06,RP,tests/test_trajectory.c,balance acumulado
+DIF-07,Trabajo externo,tests/test_trajectory.c,solución analítica
+DIF-08,Intervención,tests/test_trajectory.c y pruebas consumidores,esfuerzo por intervalo sin mezcla de etapas
+DIF-09,Integradores,tests/test_trajectory.c,Euler y RK4 resultados distintos esperados
+DIF-10,Singularidad,tests/test_trajectory.c,status 10 inicial y etapa intermedia sin salida
+DIF-11,Capacidad,tests/test_trajectory.c,256 cuerpos 255 coordenadas
+DIF-12,Atomicidad y raíz fija,tests/test_trajectory.c,capacidad y entradas no finitas y cero coordenadas
+DIF-13,Oráculo planar,reference/oracle_trajectory_python.py y reference/oracle_trajectory_R.R,3960 valores por lenguaje
+DIF-14,Oráculo 3D,reference/oracle_trajectory_3d.py,4400 valores exactos
+DIF-15,Estudio temporal,reference/study_trajectory.py,8 configuraciones de integrador y paso

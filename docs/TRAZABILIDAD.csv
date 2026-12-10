@@ -1,0 +1,19 @@
+requisito,implementacion,prueba,evidencia,estado
+Raiz geometrica y fisica,vmar_dmb_build,PHY-01,evidence/reproduction-linux/ctest.log,PASS Linux
+Inercia rigida,vmar_dmb_build/get,PHY-02,evidence/reproduction-linux/ctest.log,PASS Linux
+Masa puntual,vmar_geo_spatial_inertia,PHY-03,evidence/reproduction-linux/ctest.log,PASS Linux
+Barra uniforme,vmar_geo_spatial_inertia,PHY-04,evidence/reproduction-linux/ctest.log,PASS Linux
+Esfera,vmar_geo_spatial_inertia,PHY-05,evidence/reproduction-linux/ctest.log,PASS Linux
+Centro desplazado,vmar_geo_spatial_inertia,PHY-06,evidence/reproduction-linux/ctest.log,PASS Linux
+Transformacion anisotropa,vmar_dmb_reframe,PHY-07,evidence/reproduction-linux/ctest.log,PASS Linux
+Fijas revolutas prismaticas,CinEstArt FK y topologia,PHY-08,evidence/reproduction-linux/ctest.log,PASS Linux
+Arbol ramificado,CinEstArt topologia,PHY-09,evidence/reproduction-linux/ctest.log,PASS Linux
+Permutacion y marco,vmar_dmb_build,PHY-10,evidence/reproduction-linux/ctest.log,PASS Linux
+Capacidad 256 cuerpos,vmar_dmb_build,PHY-11,evidence/reproduction-linux/ctest.log,PASS Linux
+Contratos invalidos,vmar_dmb_build,PHY-12,evidence/reproduction-linux/ctest.log,PASS Linux
+Atomicidad nativa y flat,vmar_dmb_build/reframe/build_flat,PHY-13,evidence/reproduction-linux/ctest.log,PASS Linux
+Consumidor instalado,examples/consumer.c,PHY-14,evidence/reproduction-linux/consumer.log,PASS Linux
+Paridad Python,bindings/python y reference/oracle_python.py,PHY-15,evidence/reproduction-linux/python-oracle.log,PASS Linux
+Paridad R,bindings/R y reference/oracle_R.R,PHY-15,evidence/reproduction-linux/R-pending.log,PENDIENTE
+Regeneracion roxygen2 y R CMD check,scripts/validate.sh,R gate,evidence/reproduction-linux/R-pending.log,PENDIENTE
+macOS AppleClang,scripts/validate.sh,local gate,no ejecutado,PENDIENTE

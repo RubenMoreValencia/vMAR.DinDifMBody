@@ -1,0 +1,16 @@
+00000000000023b0 T vmar_dmb_abi
+00000000000023c0 T vmar_dmb_build
+0000000000002b70 T vmar_dmb_build_flat
+0000000000008e40 T vmar_dmb_energy
+0000000000003930 T vmar_dmb_energy_flat
+0000000000009bd0 T vmar_dmb_field
+00000000000056d0 T vmar_dmb_forward
+0000000000003720 T vmar_dmb_forward_flat
+0000000000002a00 T vmar_dmb_get
+0000000000003cd0 T vmar_dmb_inverse
+00000000000032b0 T vmar_dmb_inverse_flat
+0000000000004770 T vmar_dmb_operators
+00000000000034d0 T vmar_dmb_operators_flat
+0000000000002a80 T vmar_dmb_reframe
+0000000000009d30 T vmar_dmb_trajectory
+0000000000003b20 T vmar_dmb_trajectory_flat

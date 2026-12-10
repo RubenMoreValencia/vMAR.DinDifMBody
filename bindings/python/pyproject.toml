@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "vmar-dindifmbody"
+version = "1.0.0"
+requires-python = ">=3.10"
+license = "MIT"
+description = "Native vMAR multibody physical representation, inverse dynamics, mass/bias operators forward dynamics and energy balances (MP-F5-Final)"
+[tool.setuptools.packages.find]
+where = ["src"]

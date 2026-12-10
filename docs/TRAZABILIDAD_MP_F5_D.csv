@@ -1,0 +1,18 @@
+control,objetivo,evidencia,criterio
+FWD-01,Pendulo con carga externa,tests/test_forward.c,Recuperar 2 rad/s2
+FWD-02,RR acoplado,tests/test_forward.c,Inversa directa con dos metodos
+FWD-03,Prismatica,tests/test_forward.c,Recuperar 2 m/s2
+FWD-04,RP y sesgo,tests/test_forward.c,Inversa directa con dos metodos
+FWD-05,Ramas cuerpos fijos y cargas,tests/test_forward.c,Inversa directa
+FWD-06,Rango cero,tests/test_forward.c,Clasificar compatible e incompatible
+FWD-07,Rango uno acoplado,tests/test_forward.c,Clasificar compatible e incompatible
+FWD-08,Raiz rotada y cargas,tests/test_forward.c,Inversa directa
+FWD-09,256 cuerpos,tests/test_forward.c,Recuperar aceleraciones
+FWD-10,Sin coordenadas,tests/test_forward.c,Solucion vacia unica
+FWD-11,Argumentos invalidos,tests/test_forward.c,Salida atomica
+FWD-12,Transporte plano permutado,tests/test_forward.c,Capacidad y resultado
+FWD-13,Escalas mixtas,tests/test_forward.c,Resolver escalas diferentes
+FWD-PY,Oraculo independiente planar,reference/oracle_forward_python.py,300 casos 1200 componentes
+FWD-3D,Oraculo cartesiano independiente,reference/oracle_forward_3d.py,120 casos 960 componentes
+FWD-R,Oraculo independiente planar,reference/oracle_forward_R.R,300 casos 1200 componentes
+FWD-BENCH,Rendimiento y capacidad,benchmarks/forward.c,5 tamanos dos metodos

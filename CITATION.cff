@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this version and the relevant mathematical references."
+title: "vMAR.DinDifMBody: Multibody dynamics and differential simulation"
+authors:
+  - family-names: "More Valencia"
+    given-names: "Rubén Alexander"
+version: 1.0.0
+license: MIT
+type: software
+abstract: "Native C23 engine for fixed-root articulated multibody trees, physical representation, inverse and forward dynamics, mass and bias operators, energy diagnostics, and differential trajectories with R and Python interfaces. Developed within the DSNeuralRNAS philosophy."
+keywords:
+  - multibody dynamics
+  - spatial algebra
+  - Newton-Euler
+  - articulated-body algorithm
+  - differential equations
+  - scientific computing
+  - DSNeuralRNAS

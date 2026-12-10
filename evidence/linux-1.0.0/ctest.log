@@ -1,0 +1,154 @@
+Internal ctest changing into directory: /mnt/data/finalrelease/vMAR.DinDifMBody/build-vmar/release
+Test project /mnt/data/finalrelease/vMAR.DinDifMBody/build-vmar/release
+      Start  1: PHY-1
+ 1/74 Test  #1: PHY-1 ............................   Passed    0.00 sec
+      Start  2: PHY-2
+ 2/74 Test  #2: PHY-2 ............................   Passed    0.00 sec
+      Start  3: PHY-3
+ 3/74 Test  #3: PHY-3 ............................   Passed    0.00 sec
+      Start  4: PHY-4
+ 4/74 Test  #4: PHY-4 ............................   Passed    0.00 sec
+      Start  5: PHY-5
+ 5/74 Test  #5: PHY-5 ............................   Passed    0.00 sec
+      Start  6: PHY-6
+ 6/74 Test  #6: PHY-6 ............................   Passed    0.00 sec
+      Start  7: PHY-7
+ 7/74 Test  #7: PHY-7 ............................   Passed    0.00 sec
+      Start  8: PHY-8
+ 8/74 Test  #8: PHY-8 ............................   Passed    0.00 sec
+      Start  9: PHY-9
+ 9/74 Test  #9: PHY-9 ............................   Passed    0.00 sec
+      Start 10: PHY-10
+10/74 Test #10: PHY-10 ...........................   Passed    0.00 sec
+      Start 11: PHY-11
+11/74 Test #11: PHY-11 ...........................   Passed    0.01 sec
+      Start 12: PHY-12
+12/74 Test #12: PHY-12 ...........................   Passed    0.00 sec
+      Start 13: PHY-13
+13/74 Test #13: PHY-13 ...........................   Passed    0.00 sec
+      Start 14: RNEA-1
+14/74 Test #14: RNEA-1 ...........................   Passed    0.00 sec
+      Start 15: RNEA-2
+15/74 Test #15: RNEA-2 ...........................   Passed    0.00 sec
+      Start 16: RNEA-3
+16/74 Test #16: RNEA-3 ...........................   Passed    0.00 sec
+      Start 17: RNEA-4
+17/74 Test #17: RNEA-4 ...........................   Passed    0.00 sec
+      Start 18: RNEA-5
+18/74 Test #18: RNEA-5 ...........................   Passed    0.00 sec
+      Start 19: RNEA-6
+19/74 Test #19: RNEA-6 ...........................   Passed    0.00 sec
+      Start 20: RNEA-7
+20/74 Test #20: RNEA-7 ...........................   Passed    0.00 sec
+      Start 21: RNEA-8
+21/74 Test #21: RNEA-8 ...........................   Passed    0.00 sec
+      Start 22: RNEA-9
+22/74 Test #22: RNEA-9 ...........................   Passed    0.03 sec
+      Start 23: RNEA-10
+23/74 Test #23: RNEA-10 ..........................   Passed    0.00 sec
+      Start 24: RNEA-11
+24/74 Test #24: RNEA-11 ..........................   Passed    0.00 sec
+      Start 25: RNEA-12
+25/74 Test #25: RNEA-12 ..........................   Passed    0.00 sec
+      Start 26: MASS-1
+26/74 Test #26: MASS-1 ...........................   Passed    0.00 sec
+      Start 27: MASS-2
+27/74 Test #27: MASS-2 ...........................   Passed    0.00 sec
+      Start 28: MASS-3
+28/74 Test #28: MASS-3 ...........................   Passed    0.01 sec
+      Start 29: MASS-4
+29/74 Test #29: MASS-4 ...........................   Passed    0.01 sec
+      Start 30: MASS-5
+30/74 Test #30: MASS-5 ...........................   Passed    0.01 sec
+      Start 31: MASS-6
+31/74 Test #31: MASS-6 ...........................   Passed    0.00 sec
+      Start 32: MASS-7
+32/74 Test #32: MASS-7 ...........................   Passed    0.00 sec
+      Start 33: MASS-8
+33/74 Test #33: MASS-8 ...........................   Passed    0.00 sec
+      Start 34: MASS-9
+34/74 Test #34: MASS-9 ...........................   Passed    0.28 sec
+      Start 35: MASS-10
+35/74 Test #35: MASS-10 ..........................   Passed    0.00 sec
+      Start 36: MASS-11
+36/74 Test #36: MASS-11 ..........................   Passed    0.00 sec
+      Start 37: MASS-12
+37/74 Test #37: MASS-12 ..........................   Passed    0.00 sec
+      Start 38: FWD-1
+38/74 Test #38: FWD-1 ............................   Passed    0.00 sec
+      Start 39: FWD-2
+39/74 Test #39: FWD-2 ............................   Passed    0.00 sec
+      Start 40: FWD-3
+40/74 Test #40: FWD-3 ............................   Passed    0.00 sec
+      Start 41: FWD-4
+41/74 Test #41: FWD-4 ............................   Passed    0.00 sec
+      Start 42: FWD-5
+42/74 Test #42: FWD-5 ............................   Passed    0.00 sec
+      Start 43: FWD-6
+43/74 Test #43: FWD-6 ............................   Passed    0.00 sec
+      Start 44: FWD-7
+44/74 Test #44: FWD-7 ............................   Passed    0.01 sec
+      Start 45: FWD-8
+45/74 Test #45: FWD-8 ............................   Passed    0.00 sec
+      Start 46: FWD-9
+46/74 Test #46: FWD-9 ............................   Passed    0.55 sec
+      Start 47: FWD-10
+47/74 Test #47: FWD-10 ...........................   Passed    0.00 sec
+      Start 48: FWD-11
+48/74 Test #48: FWD-11 ...........................   Passed    0.00 sec
+      Start 49: FWD-12
+49/74 Test #49: FWD-12 ...........................   Passed    0.00 sec
+      Start 50: FWD-13
+50/74 Test #50: FWD-13 ...........................   Passed    0.00 sec
+      Start 51: ENE-1
+51/74 Test #51: ENE-1 ............................   Passed    0.00 sec
+      Start 52: ENE-2
+52/74 Test #52: ENE-2 ............................   Passed    0.00 sec
+      Start 53: ENE-3
+53/74 Test #53: ENE-3 ............................   Passed    0.00 sec
+      Start 54: ENE-4
+54/74 Test #54: ENE-4 ............................   Passed    0.00 sec
+      Start 55: ENE-5
+55/74 Test #55: ENE-5 ............................   Passed    0.00 sec
+      Start 56: ENE-6
+56/74 Test #56: ENE-6 ............................   Passed    0.00 sec
+      Start 57: ENE-7
+57/74 Test #57: ENE-7 ............................   Passed    0.00 sec
+      Start 58: ENE-8
+58/74 Test #58: ENE-8 ............................   Passed    0.00 sec
+      Start 59: ENE-9
+59/74 Test #59: ENE-9 ............................   Passed    0.00 sec
+      Start 60: ENE-10
+60/74 Test #60: ENE-10 ...........................   Passed    0.00 sec
+      Start 61: ENE-11
+61/74 Test #61: ENE-11 ...........................   Passed    0.30 sec
+      Start 62: ENE-12
+62/74 Test #62: ENE-12 ...........................   Passed    0.00 sec
+      Start 63: DIF-1
+63/74 Test #63: DIF-1 ............................   Passed    0.00 sec
+      Start 64: DIF-2
+64/74 Test #64: DIF-2 ............................   Passed    0.05 sec
+      Start 65: DIF-3
+65/74 Test #65: DIF-3 ............................   Passed    0.21 sec
+      Start 66: DIF-4
+66/74 Test #66: DIF-4 ............................   Passed    0.68 sec
+      Start 67: DIF-5
+67/74 Test #67: DIF-5 ............................   Passed    0.28 sec
+      Start 68: DIF-6
+68/74 Test #68: DIF-6 ............................   Passed    0.13 sec
+      Start 69: DIF-7
+69/74 Test #69: DIF-7 ............................   Passed    0.04 sec
+      Start 70: DIF-8
+70/74 Test #70: DIF-8 ............................   Passed    0.02 sec
+      Start 71: DIF-9
+71/74 Test #71: DIF-9 ............................   Passed    0.01 sec
+      Start 72: DIF-10
+72/74 Test #72: DIF-10 ...........................   Passed    0.01 sec
+      Start 73: DIF-11
+73/74 Test #73: DIF-11 ...........................   Passed    0.58 sec
+      Start 74: DIF-12
+74/74 Test #74: DIF-12 ...........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 74
+
+Total Test time (real) =   3.37 sec

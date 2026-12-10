@@ -1,0 +1,13 @@
+{
+  "binaries": {
+    "cinestart": "92400beeac94289fa92172d6a6cfb1a77cbe4caf48f4f133cb6676390b2399b1",
+    "dindifmbody": "3e791cf5cfa1f06f1682b565f07b774f76c0e370532de13afd2f2aed2da1d5c0",
+    "geoalgspa": "2b3d5a1245461a25b46f1d2c7cd7b4dd6f968e9c11770f6ea1b6ff4bed93c7d3",
+    "numalg": "bf3ebd95bd7fff9470722cdc4066035eab9e36b5be6af7a4fece58a1c173ec51"
+  },
+  "logs": {
+    "python-oracle.log": "02ddf89cfd150b467035ef03c90a0cfc4bff8f6b6cf1402dc09af9be53a2c8be",
+    "python-pytest.log": "cf0c2cc2867610db68ff0a051d55d0e206ddaa505c66c6ee68075be937872047"
+  },
+  "stage": "python"
+}

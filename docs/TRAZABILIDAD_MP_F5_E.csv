@@ -1,0 +1,16 @@
+id,objetivo,criterio,evidencia
+ENE-01,Pendulo,T y tasas analiticas,tests/test_energy.c
+ENE-02,Cinetica corporal y matricial,Equivalencia RR acoplado,tests/test_energy.c
+ENE-03,Potencial gravitacional,Traslacion y posicion,tests/test_energy.c
+ENE-04,Tasa potencial,Diferencia central direccional,tests/test_energy.c
+ENE-05,Observacion de esfuerzo,Alterar torque detecta -8 W,tests/test_energy.c
+ENE-06,Potencia externa,Momentos y fuerzas locales,tests/test_energy.c
+ENE-07,Marco mundo,Rotacion conjunta y desplazamiento de potencial,tests/test_energy.c
+ENE-08,Balance ramificado,Articulaciones fijas y cargas,tests/test_energy.c
+ENE-09,Conservativo,Potencia total nula sin actuacion,tests/test_energy.c
+ENE-10,Singularidad,Sin inversion de masa,tests/test_energy.c
+ENE-11,Capacidad,256 cuerpos,tests/test_energy.c
+ENE-12,Transporte y atomicidad,Raiz fisica y error sin mutacion,tests/test_energy.c
+ORACLE-PY-2D,Contraste independiente,300 casos 3900 componentes,reference/oracle_energy_python.py
+ORACLE-PY-3D,Contraste cartesiano,120 casos 1560 componentes,reference/oracle_energy_3d.py
+ORACLE-R,Contraste independiente,300 casos 3900 componentes,reference/oracle_energy_R.R

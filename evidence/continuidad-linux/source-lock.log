@@ -1,0 +1,7 @@
+NumAlg 1.2.0 local build snapshot verified; Git commit association not independently attested 695af3e311f42e9b931d9541d01bc447bd61f5cf
+GeoAlgSpa 1.0.0 local build snapshot verified; Git commit association not independently attested 1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804
+CinEstArt 1.1.0 local build snapshot verified; Git commit association not independently attested 4c07f0b546d0c7c5be4f8a5dae610f18017a2290
+All listed build source SHA-256 verified
+NumAlg HEAD=695af3e311f42e9b931d9541d01bc447bd61f5cf archived=695af3e311f42e9b931d9541d01bc447bd61f5cf
+GeoAlgSpa HEAD=7a99c0f1fbaf04f1bc6806d7574ed97e63cba8ef archived=1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804
+CinEstArt HEAD=4c07f0b546d0c7c5be4f8a5dae610f18017a2290 archived=4c07f0b546d0c7c5be4f8a5dae610f18017a2290

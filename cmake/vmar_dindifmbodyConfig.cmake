@@ -1,0 +1,5 @@
+include(CMakeFindDependencyMacro)
+find_dependency(vmar_numalg CONFIG)
+find_dependency(vmar_geoalgspa 1.0.0 EXACT CONFIG)
+find_dependency(vmar_cinestart 1.1.0 EXACT CONFIG)
+include("${CMAKE_CURRENT_LIST_DIR}/dmbTargets.cmake")

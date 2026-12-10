@@ -1,0 +1,3 @@
+vendor/vmar-core/include/vmar/vmar.h: OK
+vendor/vmar-core/src/vmar_core.c: OK
+vendor/vmar-core/LICENSE: OK
