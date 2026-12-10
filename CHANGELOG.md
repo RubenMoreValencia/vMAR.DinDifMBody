@@ -1,12 +1,13 @@
 # Historial de versiones
 
-## 1.0.0 — MP-F5-Final (distribución para aceptación y publicación)
+## 1.0.0 — MP-F5-Final (aceptación técnica completada)
 - Núcleo científico A–F preservado byte a byte respecto a 0.7.0; sin nuevas capacidades dinámicas.
 - Versión y ABI 1000; SOVERSION 1; consumidores y wrappers coherentes; 16 símbolos públicos.
 - Seis consumidores C existentes y seis casos integrados R/Python, cuaderno Jupyter y visualizaciones reproducibles.
 - Documentación científica y API consolidada, referencias con DOI, trazabilidad y guía de publicación.
 - Sincronización controlada de documentación roxygen2 tras validación R, resumen local publicable tras consolidación; sin binarios, cachés o ZIP históricos en la distribución.
-- Linux nativo y Python ejecutados; R/macOS 1.0.0 pendientes del investigador.
+- Linux nativo y Python ejecutados; macOS 1.0.0 consolidado con C23, R y Python, RDOC y seis laboratorios por lenguaje. Véase [aceptación local](evidence/LOCAL_ACCEPTANCE.md).
+- Revisión documental posterior: estado de aceptación, manifiesto vigente, soporte de compiladores, referencias exactas de dependencias y sentido de «diferencial». No modifica la API, ABI, código ni pruebas. La creación del tag y de la release corresponde al autor.
 
 ## 0.7.0 — MP-F5-F (antecedente aprobado)
 - Campo diferencial, integración original vMAR Euler/RK4, entradas por intervalo, trabajos acumulados y diagnóstico atómico. ABI 700.

@@ -7,6 +7,7 @@ authors:
 version: 1.0.0
 license: MIT
 type: software
+repository-code: "https://github.com/RubenMoreValencia/vMAR.DinDifMBody"
 abstract: "Native C23 engine for fixed-root articulated multibody trees, physical representation, inverse and forward dynamics, mass and bias operators, energy diagnostics, and differential trajectories with R and Python interfaces. Developed within the DSNeuralRNAS philosophy."
 keywords:
   - multibody dynamics

@@ -9,11 +9,15 @@
 
 ## Evidencia disponible
 
-Los archivos `evidence/linux-1.0.0/` recogen resultados reales de la ejecución Linux de 1.0.0. El informe [STATUS](../evidence/STATUS.md) distingue esa evidencia de los resultados comunicados de 0.7.0 en macOS. Se incluyen los recibos nativo/Python con huellas de los registros originales, pero no los binarios que permitirían repetir la verificación de identidad local. Los registros que contienen rutas privadas del Mac del investigador no se publican. El script final genera una ficha pública local solo si se consolidan los recibos de la versión activa. Los hashes no son atestación firmada.
+Los archivos `evidence/linux-1.0.0/` recogen resultados reales de la ejecución Linux de 1.0.0. El informe [STATUS](../evidence/STATUS.md) distingue esa evidencia de la aceptación local de 1.0.0 en macOS, registrada en [LOCAL_ACCEPTANCE.md](../evidence/LOCAL_ACCEPTANCE.md), y de los antecedentes de 0.7.0. Se incluyen los recibos nativo/Python con huellas de los registros originales, pero no los binarios que permitirían repetir la verificación de identidad local. Los registros que contienen rutas privadas del Mac del investigador no se publican. El script final genera una ficha pública local solo si se consolidan los recibos de la versión activa. Los hashes no son atestación firmada.
 
 ## Cuantificación
 
-74 pruebas nativas (13 PHY, 12 RNEA, 12 MASS, 13 FWD, 12 ENE, 12 DIF); 24 pytest; once oráculos Python (48 860 componentes por ciclo) y seis R (28 260 por ciclo, preparados para ejecución 1.0.0). Seis laboratorios integrados adicionales en cada lenguaje, no sumados al número de pruebas unitarias ni al número de componentes de oráculo. Los casos repetidos entre lenguajes, algoritmos y plataformas no son muestras estadísticas independientes. Los resultados de versiones previas se conservan como antecedente, no como recibo de 1.0.0.
+74 pruebas nativas (13 PHY, 12 RNEA, 12 MASS, 13 FWD, 12 ENE, 12 DIF); 24 pytest; once oráculos Python (48 860 componentes por ciclo) y seis R (28 260 por ciclo, ejecutados en la aceptación macOS de 1.0.0). Seis laboratorios integrados adicionales en cada lenguaje, no sumados al número de pruebas unitarias ni al número de componentes de oráculo. Los casos repetidos entre lenguajes, algoritmos y plataformas no son muestras estadísticas independientes. Los resultados de versiones previas se conservan como antecedente, no como recibo de 1.0.0.
+
+## Entornos y referencias de versión
+
+La matriz de aceptación documentada comprende Linux con Clang y macOS con AppleClang; GCC no se ha certificado. Para cada reproducción, use los commits exactos de `dependencies.lock`, verifique los locks especializados de fuentes y el manifiesto general `SHA256SUMS`. Las etiquetas de las dependencias facilitan la referencia editorial, pero no reemplazan los commits fijados. Véase [política de versionado e integridad](PUBLICACION.md).
 
 ## Organización
 

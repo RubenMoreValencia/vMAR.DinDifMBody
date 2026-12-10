@@ -24,10 +24,10 @@ Las siguientes fuentes sustentan los métodos matemáticos empleados; no se inco
 
 ## Fuentes del ecosistema vMAR
 
-- More Valencia, R. A. (2026). *vMAR.NumAlg* (v1.2.0), software. https://github.com/RubenMoreValencia/vMAR.NumAlg — revisión declarada `695af3e311f42e9b931d9541d01bc447bd61f5cf`.
-- More Valencia, R. A. (2026). *vMAR.GeoAlgSpa* (v1.0.0), software. https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa — revisión declarada `1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804`.
-- More Valencia, R. A. (2026). *vMAR.CinEstArt* (v1.1.0 RDOC), software. https://github.com/RubenMoreValencia/vMAR.CinEstArt — revisión declarada `4c07f0b546d0c7c5be4f8a5dae610f18017a2290`.
+- More Valencia, R. A. (2026). *vMAR.NumAlg* (v1.2.0), software. https://github.com/RubenMoreValencia/vMAR.NumAlg — revisión fijada [`695af3e311f42e9b931d9541d01bc447bd61f5cf`](https://github.com/RubenMoreValencia/vMAR.NumAlg/commit/695af3e311f42e9b931d9541d01bc447bd61f5cf).
+- More Valencia, R. A. (2026). *vMAR.GeoAlgSpa* (v1.0.0), software. https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa — revisión fijada [`1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804`](https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa/commit/1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804).
+- More Valencia, R. A. (2026). *vMAR.CinEstArt* (v1.1.0 RDOC), software. https://github.com/RubenMoreValencia/vMAR.CinEstArt — revisión fijada [`4c07f0b546d0c7c5be4f8a5dae610f18017a2290`](https://github.com/RubenMoreValencia/vMAR.CinEstArt/commit/4c07f0b546d0c7c5be4f8a5dae610f18017a2290).
 - More Valencia, R. A. (2026). *vMAR* (v0.1.16), copia de código del integrador original suministrado por el investigador. Véase `vendor/vmar-core/` y `docs/vmar-core.sha256`. No se atribuye a esta copia un commit remoto no verificado.
 - More Valencia, R. A. (2026). *Plan Maestro vMAR — continuidad MP-F5-A y perfil F5-S*. Documento interno de investigación del proyecto DSNeuralRNAS, 9 de diciembre de 2026. Fuente rectora del alcance y de la secuencia A–F/Final; no se presenta como publicación arbitrada ni se distribuye el documento privado.
 
-La versión 1.0.0 debe citarse mediante `CITATION.cff`. DOI de software y URL de la nueva publicación se incorporarán únicamente cuando el autor los establezca efectivamente. La identidad de fuentes de compilación se verifica con los locks locales; no se afirma una auditoría remota de todos los repositorios.
+La versión 1.0.0 debe citarse mediante `CITATION.cff`. Repositorio público: https://github.com/RubenMoreValencia/vMAR.DinDifMBody. Para citas reproducibles, añadir el commit consultado o la etiqueta de versión cuando se publique. No se ha asignado un DOI de software. Los tres commits de dependencia fueron localizados mediante GitHub en esta revisión; la identidad de las fuentes de compilación se verifica con los locks locales. No se afirma una auditoría remota de todos los archivos ni certificación de tags todavía inexistentes.

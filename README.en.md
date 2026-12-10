@@ -5,7 +5,9 @@ Rubén Alexander More Valencia · 2026 · MIT · [Español](README.md)
 
 A C23 scientific engine for fixed-root articulated trees: physical representation and spatial inertia, recursive Newton–Euler inverse dynamics (RNEA), composite-rigid-body mass matrix (CRBA), forward dynamics via CRBA–Cholesky or articulated-body algorithm (ABA), energy and power diagnostics, and time integration using the original vMAR `vmar_step` (explicit Euler / classical RK4). R and Python bindings call the native engine; no mathematical fallback is provided.
 
-**Release status:** 1.0.0 distribution prepared for final local acceptance, not a published release. See [validation evidence](evidence/STATUS.md). 0.7.0 was accepted on macOS from investigator-supplied logs; 1.0.0 preserves the scientific kernel and requires fresh version-bound receipts.
+**Status:** 1.0.0 has completed local technical acceptance on macOS (Darwin x86_64), as recorded in the [acceptance summary](evidence/LOCAL_ACCEPTANCE.md), and native/Python validation on Linux. Source code is available in the [public repository](https://github.com/RubenMoreValencia/vMAR.DinDifMBody). Technical acceptance and a tagged release are distinct; see [validation evidence](evidence/STATUS.md) and [releases](https://github.com/RubenMoreValencia/vMAR.DinDifMBody/releases).
+
+Here, **differential** refers to ordinary differential equations (ODEs) and time integration of multibody systems, not automatic differentiation or *differentiable physics*. JVPs, VJPs and automatic trajectory gradients are not provided.
 
 ## Scope and architecture
 
@@ -13,13 +15,13 @@ Fixed root, acyclic tree, 1–256 bodies, 0–255 scalar coordinates, fixed/revo
 
 ## Build and validation
 
-macOS/Linux, Clang/AppleClang with C23 support, CMake supporting `C_STANDARD 23` (3.31+ recommended), Python ≥3.10. R plus `roxygen2` and `testthat` for the R gate. Matplotlib and Jupyter are optional visualization tools. Place the following pinned dependency repositories beside this project, or point `VMAR_DEPS` at their parent directory:
+macOS/Linux, Clang/AppleClang with C23 support, CMake supporting `C_STANDARD 23` (3.31+ recommended), Python ≥3.10. The validated toolchain is Clang on Linux and AppleClang on macOS. GCC is outside the 1.0.0 acceptance matrix: compatibility has not been certified, rather than ruled out. The runner defaults to `CC=clang` and respects an explicit `CC`. Use the validated compiler for reproduction. R plus `roxygen2` and `testthat` for the R gate. Matplotlib and Jupyter are optional visualization tools. Place the following pinned dependency repositories beside this project, or point `VMAR_DEPS` at their parent directory:
 
 - [vMAR.NumAlg 1.2.0](https://github.com/RubenMoreValencia/vMAR.NumAlg)
 - [vMAR.GeoAlgSpa 1.0.0](https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa)
 - [vMAR.CinEstArt 1.1.0](https://github.com/RubenMoreValencia/vMAR.CinEstArt)
 
-Exact declared revisions and build-source hashes are in [dependencies.lock](docs/dependencies.lock) and `docs/dependencies-build.sha256`. The runner uses `git archive` of locally available pins when Git metadata is present, or checks a local snapshot against the source hashes. It never changes dependency branches. Snapshot matching does not independently attest Git commit association. The original vMAR 0.1.16 integrator is privately compiled from the supplied project snapshot, with a separate source hash lock and license.
+Exact declared revisions and build-source hashes are in [dependencies.lock](docs/dependencies.lock) and `docs/dependencies-build.sha256`. All three repositories and pinned commits were accessible on GitHub at the documentation review. Tags are recommended publication references, not substitutes for exact commit pins; see the [dependency versioning table](docs/PUBLICACION.md#4-dependencias-y-versionado). The runner uses `git archive` of locally available pins when Git metadata is present, or checks a local snapshot against the source hashes. It never changes dependency branches. Snapshot matching does not independently attest Git commit association. The original vMAR 0.1.16 integrator is privately compiled from the supplied project snapshot, with a separate source hash lock and license.
 
 From this repository root:
 
@@ -27,6 +29,8 @@ From this repository root:
 shasum -a 256 -c SHA256SUMS
 bash scripts/validar.sh native
 ```
+
+`SHA256SUMS` is the sole current distribution-wide manifest. Legacy `SHA256SUMS_CLION` and `SHA256SUMS_R_HF1`–`HF3`, if present, document historical MP-F5-A continuity and are not 1.0.0 validation inputs. See [integrity policy](docs/PUBLICACION.md#3-integridad-y-archivos-históricos).
 
 In a fresh RStudio session, set the working directory to the same repository root:
 
@@ -43,7 +47,7 @@ bash scripts/validar.sh python
 bash scripts/validar.sh final
 ```
 
-The R gate regenerates seven Rd files and NAMESPACE, checks and installs the package, executes reference oracles and all six R labs, then synchronizes only generated help files and generator metadata into the publication source. Python installs and tests the binding, independent oracles and six application labs. All three receipts must identify the same installed libraries. The local acceptance summary is generated from actual logs, while full build artifacts and private paths remain under ignored `build-vmar/`. On upgrades from earlier candidates, the native gate archives only known legacy candidate files under ignored `build-vmar/attempts/publication-legacy-*`. It does not delete their contents or touch `.git`. On a new installation, tool setup may require access to pip. No additional mathematics runtime is required.
+The R gate regenerates seven Rd files and NAMESPACE, checks and installs the package, executes reference oracles and all six R labs, then synchronizes only generated help files and generator metadata into the publication source. Python installs and tests the binding, independent oracles and six application labs. All three receipts must identify the same installed libraries. The [published local acceptance summary](evidence/LOCAL_ACCEPTANCE.md) records the macOS 1.0.0 acceptance. A fresh local run generates its own summary from actual logs, while full build artifacts and private paths remain under ignored `build-vmar/`. On upgrades from earlier candidates, the native gate archives only known legacy candidate files under ignored `build-vmar/attempts/publication-legacy-*`. It does not delete their contents or touch `.git`. On a new installation, tool setup may require access to pip. No additional mathematics runtime is required.
 
 ## Examples and scientific documentation
 
@@ -59,4 +63,4 @@ bash scripts/validar.sh labs-python
 
 ![Native pendulum trajectories and work balance](docs/figures/pendulum.png)
 
-The 1.0.0 contribution is the modular integration and reproducible implementation of established algorithms, not a claim to have invented RNEA, CRBA, ABA, or RK4. Cite the software and the relevant mathematical literature. Source distribution under MIT; the vendored vMAR core retains its own MIT notice. No software DOI or remote publication is asserted before the author's publication.
+The 1.0.0 contribution is the modular integration and reproducible implementation of established algorithms, not a claim to have invented RNEA, CRBA, ABA, or RK4. Cite the software and the relevant mathematical literature. Source distribution under MIT; the vendored vMAR core retains its own MIT notice. No software DOI has been assigned. Cite the inspected commit or the release tag once the author publishes it.

@@ -5,7 +5,9 @@ Rubén Alexander More Valencia · 2026 · MIT
 
 Motor científico nativo C23 para representar, evaluar y simular árboles de cuerpos rígidos de raíz fija. Integra la representación física, la dinámica inversa y directa, los operadores de masa y sesgo, la evaluación energética y la evolución temporal. R y Python son interfaces de consumo; no sustituyen el cálculo nativo.
 
-**Estado:** distribución 1.0.0 para aceptación final local previa a publicación. Véase [evidencias y estado](evidence/STATUS.md). La versión 0.7.0 fue aceptada a partir de los registros macOS comunicados por el investigador; 1.0.0 conserva sus capacidades y exige nuevos recibos de versión. [English README](README.en.md).
+**Estado:** versión 1.0.0 con aceptación técnica local completada en macOS (Darwin x86_64), según el [resumen de aceptación](evidence/LOCAL_ACCEPTANCE.md), y validación nativa/Python en Linux. El código fuente está disponible en el [repositorio público](https://github.com/RubenMoreValencia/vMAR.DinDifMBody). La aceptación del software y su publicación como release etiquetada son actos distintos; consulte [estado y evidencias](evidence/STATUS.md) y [releases](https://github.com/RubenMoreValencia/vMAR.DinDifMBody/releases). [English README](README.en.md).
+
+En este proyecto, **diferencial** se refiere a la formulación de ecuaciones diferenciales ordinarias (EDO) y a la integración temporal de sistemas multicuerpo. No significa diferenciación automática ni una implementación de *differentiable physics*: no se ofrecen JVP, VJP ni gradientes automáticos de la trayectoria.
 
 ## Alcance y arquitectura
 
@@ -21,9 +23,9 @@ Motor científico nativo C23 para representar, evaluar y simular árboles de cue
 
 ## Instalación y reproducción
 
-Requisitos: macOS o Linux, Clang/AppleClang con soporte C23, CMake con soporte `C_STANDARD 23` (se recomienda 3.31 o posterior), Git si se usan checkouts, Python ≥3.10. Para R se requieren R y los paquetes `roxygen2` y `testthat`. Para gráficos Python, Matplotlib es opcional. No se requieren NumPy, SciPy, BLAS o un motor dinámico externo como dependencia de ejecución de DinDifMBody.
+Requisitos: macOS o Linux, Clang/AppleClang con soporte C23, CMake con soporte `C_STANDARD 23` (se recomienda 3.31 o posterior), Git si se usan checkouts, Python ≥3.10. El flujo reproducido utiliza Clang en Linux y AppleClang en macOS. GCC no forma parte de la matriz de aceptación de 1.0.0; su compatibilidad no se certifica y no se afirma que sea imposible compilar con él. El ejecutor selecciona `CC=clang` por defecto (o respeta un `CC` explícito); se recomienda el compilador validado. Para R se requieren R y los paquetes `roxygen2` y `testthat`. Para gráficos Python, Matplotlib es opcional. No se requieren NumPy, SciPy, BLAS o un motor dinámico externo como dependencia de ejecución de DinDifMBody.
 
-Los tres repositorios de dependencia deben estar junto a `vMAR.DinDifMBody`, o en el directorio indicado por `VMAR_DEPS`. Las revisiones declaradas están en [dependencies.lock](docs/dependencies.lock); las fuentes de compilación se comprueban mediante SHA-256. Si ya tienes los repositorios, no vuelvas a clonarlos. Para un usuario nuevo, desde un directorio común, obtener las tres dependencias:
+Los tres repositorios de dependencia deben estar junto a `vMAR.DinDifMBody`, o en el directorio indicado por `VMAR_DEPS`. Las revisiones exactas están en [dependencies.lock](docs/dependencies.lock); las fuentes de compilación se comprueban mediante SHA-256. Los tres repositorios y commits fijados se comprobaron accesibles en GitHub durante la revisión documental. Los tags de las dependencias se recomiendan como referencias de publicación, pero no sustituyen el pin exacto. Véase la [tabla de revisiones y política de versionado](docs/PUBLICACION.md#4-dependencias-y-versionado). Si ya tienes los repositorios, no vuelvas a clonarlos. Para un usuario nuevo, desde un directorio común, obtener las tres dependencias:
 
 ```bash
  git clone https://github.com/RubenMoreValencia/vMAR.NumAlg
@@ -39,6 +41,8 @@ Desde la raíz del proyecto:
 shasum -a 256 -c SHA256SUMS
 bash scripts/validar.sh native
 ```
+
+`SHA256SUMS` es el único manifiesto general vigente de la distribución. Los manifiestos auxiliares `SHA256SUMS_CLION` y `SHA256SUMS_R_HF1`–`HF3`, si permanecen en el árbol, corresponden a continuidad histórica de MP-F5-A y no se utilizan para validar 1.0.0. Véase [política de integridad](docs/PUBLICACION.md#3-integridad-y-archivos-históricos).
 
 En RStudio, con una sesión nueva y el directorio de trabajo en esta misma raíz:
 
@@ -56,7 +60,7 @@ bash scripts/validar.sh python
 bash scripts/validar.sh final
 ```
 
-Se reutilizan dependencias y entornos locales cuando sus controles son satisfactorios. En una actualización desde candidatos A–F, la etapa nativa conserva los archivos históricos conocidos en `build-vmar/attempts/publication-legacy-*` para no incorporarlos al nuevo árbol público. En una instalación nueva puede requerirse acceso a pip para preparar las herramientas de empaquetado y pytest. El último comando exige recibos válidos de las tres etapas, con identidad de las cuatro bibliotecas instaladas. El código original del integrador se compila privadamente, no instala una quinta biblioteca. Registros y compilaciones en `build-vmar/`, excluido de Git. El archivo `evidence/LOCAL_ACCEPTANCE.md`, si existe, se genera tras la consolidación local y contiene un resumen publicable, no una copia de las rutas privadas de ejecución.
+Se reutilizan dependencias y entornos locales cuando sus controles son satisfactorios. En una actualización desde candidatos A–F, la etapa nativa conserva los archivos históricos conocidos en `build-vmar/attempts/publication-legacy-*` para no incorporarlos al nuevo árbol público. En una instalación nueva puede requerirse acceso a pip para preparar las herramientas de empaquetado y pytest. El último comando exige recibos válidos de las tres etapas, con identidad de las cuatro bibliotecas instaladas. El código original del integrador se compila privadamente, no instala una quinta biblioteca. Registros y compilaciones en `build-vmar/`, excluido de Git. El archivo [evidence/LOCAL_ACCEPTANCE.md](evidence/LOCAL_ACCEPTANCE.md) contiene el resumen de aceptación macOS de 1.0.0. Una nueva reproducción local genera su propio resumen tras consolidar los recibos; no publica las rutas privadas de ejecución.
 
 ## Primer experimento
 
@@ -86,4 +90,4 @@ Los seis [laboratorios completos](examples/labs/README.md), el [cuaderno Jupyter
 
 ## Citar y contribuir
 
-Para trabajos que utilicen este software, cite More Valencia, R. A. (2026), *vMAR.DinDifMBody: Multibody dynamics and differential simulation* (v1.0.0), software, licencia MIT. Use [CITATION.cff](CITATION.cff); no se ha asignado un DOI de software ni se afirma publicación antes del acto del autor. Cite también la literatura matemática pertinente. Los algoritmos RNEA, CRBA, ABA y RK4 son métodos establecidos; la contribución del proyecto es su implementación integrada, modular y verificable dentro de DSNeuralRNAS.
+Para trabajos que utilicen este software, cite More Valencia, R. A. (2026), *vMAR.DinDifMBody: Multibody dynamics and differential simulation* (v1.0.0), software, licencia MIT. Use [CITATION.cff](CITATION.cff); no se ha asignado un DOI de software. Para una cita reproducible, utilice el commit consultado o el tag cuando el autor lo publique. Cite también la literatura matemática pertinente. Los algoritmos RNEA, CRBA, ABA y RK4 son métodos establecidos; la contribución del proyecto es su implementación integrada, modular y verificable dentro de DSNeuralRNAS.

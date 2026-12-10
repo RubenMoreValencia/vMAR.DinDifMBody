@@ -6,6 +6,8 @@ Se conserva el perfil rector aprobado: 1–256 cuerpos de árbol acíclico de ra
 
 ## Límites matemáticos y computacionales
 
+El término diferencial denota ecuaciones diferenciales ordinarias y evolución temporal. No designa diferenciación automática: esta versión no implementa JVP, VJP, derivadas de operadores ni gradientes automáticos de trayectorias para optimización diferenciable.
+
 - No se dispone de coordenadas no escalares, raíz flotante, contacto/impacto, fricción o actuadores específicos, lazos cerrados, restricciones DAE ni modelos flexibles. Requisitos históricos SPEC-04–06, D04 y otros rectores no recuperados literalmente permanecen pendientes; no se reconstruyen ni se certifican por analogía.
 - No hay regularización o pseudoinversa automática. Rango y compatibilidad son clasificaciones numéricas. El residuo RNEA verifica esfuerzos, no garantiza error de aceleración en sistemas mal condicionados. No se estima un número de condición general.
 - Un residuo de energía nulo no basta para certificar la dinámica. El balance acumulado informa desviación de la integración, no impone una corrección.
@@ -15,4 +17,4 @@ Se conserva el perfil rector aprobado: 1–256 cuerpos de árbol acíclico de ra
 
 ## Estado de distribución
 
-Se preparó y ejecutó 1.0.0 en Linux con herramientas C/Python. La aceptación local macOS/R de 0.7.0 no sustituye los nuevos recibos de 1.0.0. El autor realizará la validación local y la publicación. No se ha verificado una revisión Git remota del integrador recuperado; se fijaron sus tres archivos por SHA-256. El lock de las demás dependencias verifica las fuentes de compilación listadas, no todos los documentos de los snapshots.
+Se preparó y ejecutó 1.0.0 en Linux con herramientas C/Python. La aceptación local macOS/R de 1.0.0 está documentada en [LOCAL_ACCEPTANCE.md](../evidence/LOCAL_ACCEPTANCE.md). El código fuente está disponible públicamente; el autor controla la creación de tag y release. No se ha verificado una revisión Git remota del integrador recuperado; se fijaron sus tres archivos por SHA-256. El lock de las demás dependencias verifica las fuentes de compilación listadas, no todos los documentos de los snapshots.

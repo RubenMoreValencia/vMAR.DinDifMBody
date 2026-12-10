@@ -2,6 +2,8 @@
 
 **Autor del software:** Rubén Alexander More Valencia. Filosofía DSNeuralRNAS. Este documento sintetiza los contratos científicos A–F aprobados, no amplía el dominio F5-S ni reemplaza los encabezados públicos. La literatura clásica se identifica en [Referencias](REFERENCIAS.md).
 
+En el nombre del motor, «diferencial» se refiere a las EDO que describen la evolución del estado y a su integración temporal. Los operadores dinámicos son evaluables numéricamente; esta versión no ofrece diferenciación automática, JVP/VJP ni gradientes automáticos de la simulación.
+
 ## 1. Representación y convenciones
 
 Un sistema es un árbol acíclico de raíz fija. Cada cuerpo dispone de marco, padre, tipo de articulación y transformación inicial. Las coordenadas escalares se ordenan como los cuerpos móviles en la entrada; el recorrido topológico es independiente de ese orden. Las transformaciones $T_{AB}$ llevan coordenadas de B a A. En un marco local, un movimiento espacial se ordena $[\omega;v_O]$ y una fuerza espacial $[n_O;f]$. Su producto dual es potencia. La gravedad $g_W$ es aceleración física en mundo; las fuerzas externas se expresan localmente en el origen corporal.
