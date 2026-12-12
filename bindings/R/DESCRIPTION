@@ -1,15 +1,16 @@
 Package: vMAR.DinDifMBody
 Type: Package
 Title: Native Dynamics of Articulated Multibody Systems
-Version: 1.0.0
+Version: 1.1.0
 Authors@R: person("Rubén Alexander", "More Valencia", role = c("aut", "cre"), email = "rmorev@unp.edu.pe")
 Description: Interface to the installed C23 vMAR.DinDifMBody engine for physical
     representation, spatial inertias, recursive inverse dynamics and generalized mass
-    and bias operators, forward dynamics, energy and power balances, and time integration of fixed-root articulated trees.
+    and bias operators, forward dynamics, energy and power balances, and time integration
+    with stateless stage-dependent effort/load providers.
     No mathematical fallback is provided.
 License: MIT + file LICENSE
 Encoding: UTF-8
-SystemRequirements: C23 vMAR.DinDifMBody 1.0.0 installed, vMAR.NumAlg 1.2.0, vMAR.GeoAlgSpa 1.0.0, vMAR.CinEstArt 1.1.0
+SystemRequirements: C23 vMAR.DinDifMBody 1.1.0 installed, vMAR.NumAlg 1.2.0, vMAR.GeoAlgSpa 1.0.0, vMAR.CinEstArt 1.1.0
 Suggests: testthat (>= 3.0.0), roxygen2
 Config/testthat/edition: 3
 RoxygenNote: 7.3.2

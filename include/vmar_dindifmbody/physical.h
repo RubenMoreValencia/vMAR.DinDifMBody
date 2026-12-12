@@ -10,7 +10,7 @@ extern "C" {
 /* All lengths in elements. SI, row-major, angular-linear. */
 typedef enum { VMAR_DMB_OK=0, VMAR_DMB_ARGUMENT=1, VMAR_DMB_CAPACITY=2,
  VMAR_DMB_CIN=3, VMAR_DMB_ASSOCIATION=4, VMAR_DMB_PHYSICAL=5,
- VMAR_DMB_GEO=6, VMAR_DMB_REFERENCE=7, VMAR_DMB_NUMALG=8, VMAR_DMB_NONFINITE=9, VMAR_DMB_NO_UNIQUE=10 } vmar_dmb_status;
+ VMAR_DMB_GEO=6, VMAR_DMB_REFERENCE=7, VMAR_DMB_NUMALG=8, VMAR_DMB_NONFINITE=9, VMAR_DMB_NO_UNIQUE=10, VMAR_DMB_PROVIDER=11 } vmar_dmb_status;
 typedef struct { uint32_t frame; int present; double mass,center[3],central[9]; } vmar_dmb_properties;
 typedef struct { vmar_dmb_properties properties; double spatial[36]; } vmar_dmb_physical;
 typedef struct { size_t body,entry; int cin,geo; } vmar_dmb_detail;

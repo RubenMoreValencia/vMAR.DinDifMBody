@@ -1,12 +1,12 @@
 # Preparar y publicar con GitHub Desktop
 
-La distribución contiene una sola carpeta `vMAR.DinDifMBody`. No contiene `.git`, no crea un remoto ni ejecuta commit, push o publicación. El autor controla esas acciones. La versión 1.0.0 es la distribución final del perfil F5-S. Su aceptación local macOS está documentada en [LOCAL_ACCEPTANCE.md](../evidence/LOCAL_ACCEPTANCE.md). El procedimiento siguiente permite reproducirla y preparar una release; no implica que la aceptación deba repetirse por una modificación exclusivamente editorial.
+La candidata 1.1.0 implementa DMB-H01; [LOCAL_ACCEPTANCE.md](../evidence/LOCAL_ACCEPTANCE.md) corresponde a la versión 1.0.0. El investigador reportó C23 y R PASS para 1.1.0; Python y la consolidación final aún están pendientes. Sigue la [secuencia DMB-H01](ACEPTACION_DMB_H01.md) y no marques 1.1.0 como aceptada ni crees el tag hasta obtener los cuatro marcadores. La carpeta de distribución no contiene `.git` ni crea remoto, commit, tag o release. El autor revisa y publica desde GitHub Desktop tras la aceptación.
 
 ## 1. Validación local
 
 Si ya existe la carpeta del proyecto y su repositorio, no borres `.git` ni `build-vmar`. Descomprime el ZIP sobre la misma carpeta como en hitos anteriores, después de comprobar que no vas a sobrescribir cambios propios sin respaldo. La distribución limpia omite `historical/`, los antiguos `evidence/mp-f5-*-linux/`, `evidence/linux/`, `evidence/reproduction-linux/` y `examples/MP_F5_A.ipynb`; una extracción sobre versiones anteriores NO elimina automáticamente esos archivos. El manifiesto de publicación enumera el conjunto de archivos de la distribución que se verifica (no incluye su propio hash). Una superposición sobre un repositorio anterior puede dejar otros archivos históricos fuera de ese conjunto. La etapa `native` traslada únicamente esas rutas históricas conocidas a `build-vmar/attempts/publication-legacy-*`, sin borrar su contenido. Si ya estaban rastreadas, sus eliminaciones del árbol público aparecerán en GitHub Desktop para que el autor las revise. No se ejecuta una eliminación masiva ni se toca `.git`. Otros archivos propios no previstos en el manifiesto deben revisarse antes de seleccionar los cambios.
 
-Desde la misma raíz: `shasum -a 256 -c SHA256SUMS`, `bash scripts/validar.sh native`, RStudio `source("reference/run_in_RStudio.R", encoding="UTF-8")`, Terminal `bash scripts/validar.sh python`, `bash scripts/validar.sh final`. La etapa R sincroniza exclusivamente NAMESPACE, siete Rd y metadata del generador después de comprobar instalación, R CMD check y laboratorios. Durante la sincronización R, `SHA256SUMS` se actualiza solo para esos archivos. La etapa final escribe el resumen `evidence/LOCAL_ACCEPTANCE.md` y su hash a partir de los recibos válidos. Comprueba que `final.log` y la ficha de publicación corresponden a 1.0.0.
+Desde la raíz del proyecto, define `VMAR_DEPS` y `VMAR_BUILD_DIR` según la [secuencia DMB-H01](ACEPTACION_DMB_H01.md). Ejecuta `native` en Terminal, R en RStudio, `python` en Terminal y por último `final` en Terminal, verificando PASS antes de avanzar. La etapa R sincroniza NAMESPACE, ocho Rd y metadata del generador tras aprobar instalación, R CMD check, oráculos y laboratorios. Actualiza el manifiesto solo para esos archivos generados. La etapa `final` crea el resumen y su hash únicamente a partir de recibos válidos de la misma versión.
 
 ## 2. Revisión de contenido
 
@@ -18,7 +18,7 @@ Desde la misma raíz: `shasum -a 256 -c SHA256SUMS`, `bash scripts/validar.sh na
 
 | Archivo | Función |
 |---|---|
-| `SHA256SUMS` | Manifiesto general vigente de 1.0.0. Es el que comprueba el ejecutor `final`. |
+| `SHA256SUMS` | Manifiesto general vigente de la candidata 1.1.0. La etapa R actualiza los archivos generados autorizados y `final` lo verifica. |
 | `SHA256SUMS_CLION` | Manifiesto histórico de continuidad MP-F5-A/CLion. |
 | `SHA256SUMS_R_HF1`, `SHA256SUMS_R_HF2`, `SHA256SUMS_R_HF3` | Manifiestos históricos de correcciones R de MP-F5-A. No son gates de 1.0.0. |
 | `docs/dependencies-build.sha256`, `docs/vmar-core.sha256` | Locks especializados de las fuentes de compilación de dependencias y del integrador. No sustituyen el manifiesto general. |
@@ -45,7 +45,7 @@ En Linux se ha validado Clang y en macOS AppleClang. GCC no ha pasado el protoco
 
 Si el proyecto ya tiene Git local, usar **File → Add Local Repository**, seleccionar la carpeta existente y conservar su historial. Si no tiene Git, crear un repositorio local con nombre `vMAR.DinDifMBody` sobre la carpeta existente (sin crear un segundo directorio anidado); puede utilizar `git init` desde su raíz si GitHub Desktop no ofrece esa opción. No inicializar otra vez un repositorio existente.
 
-En Changes, revisar las incorporaciones y las eliminaciones intencionadas. Verificar que no aparece `build-vmar`, otros builds, ni ZIP históricos. Mensaje sugerido: `Release v1.0.0 — consolidated multibody dynamics and differential simulation (MP-F5-Final)`. Hacer commit en la rama elegida por el autor. Usar Publish repository o Push origin solo cuando se haya revisado el propietario, nombre, visibilidad y remoto. Después del push, comprobar que README ES/EN y `evidence/STATUS.md` reflejen la aceptación cerrada, que el manifiesto vigente sea correcto y que el commit a etiquetar corresponda a la distribución revisada. Publicar las etiquetas de dependencias en sus commits fijados y, a continuación, crear el tag `v1.0.0` de DinDifMBody sobre el commit de publicación definitivo. Crear una release con las notas de `CHANGELOG.md`. El tag es una referencia al commit; la release es un registro editorial de publicación. Ambos son acciones del autor. No declarar DOI de software si no se ha registrado.
+En Changes, revisar las incorporaciones y las eliminaciones intencionadas. Verificar que no aparece `VMAR_BUILD_DIR`, otros builds, cachés ni ZIP históricos. Después de la aceptación formal, el mensaje sugerido para esta versión es `Prepare v1.1.0 — DMB-H01 stage-dependent effort and load provider`. Hacer commit en la rama elegida por el autor. Usar Publish repository o Push origin después de revisar propietario, nombre, visibilidad y remoto. Comprobar que README ES/EN, changelog y manifiesto describan la misma versión. Crear el tag `v1.1.0` sobre el commit definitivo y preparar las notas de release a partir de `CHANGELOG.md`. El tag y la release se publican después de aceptar la candidata. No declarar DOI de software si no se ha registrado.
 
 ## 6. Reproducción después de publicar
 

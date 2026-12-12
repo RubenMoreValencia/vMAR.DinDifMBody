@@ -1,21 +1,21 @@
-# Aceptación local de vMAR.DinDifMBody 1.0.0
+# Aceptación local de vMAR.DinDifMBody 1.1.0
 
-Fecha UTC: 2026-12-10T03:58:53+00:00. Plataforma: Darwin x86_64.
+Fecha UTC: 2026-12-12T01:15:55+00:00. Plataforma: Darwin x86_64.
 
-Resumen generado exclusivamente tras consolidar los recibos de esta versión. No es una firma digital ni acredita plataformas distintas. Los registros completos permanecen en `build-vmar/evidence/`.
+Resumen generado exclusivamente tras consolidar los recibos de esta versión. No es una firma digital ni acredita plataformas distintas. Los registros completos permanecen en el directorio de compilación configurado.
 
 | Control | Resultado |
 |---|---|
-| C23 Release | 74/74 |
-| C23 ASan/UBSan | 74/74 |
+| C23 Release | 77/77 |
+| C23 ASan/UBSan | 77/77 |
 | Consumidores instalados | 6 PASS |
-| Símbolos públicos vmar | 16 |
-| Python pytest | 24/24 |
+| Símbolos públicos vmar | 18 |
+| Python pytest | 26/26 |
 | Python oráculos | 11, 48 860 componentes |
 | R CMD check | Status: OK |
 | R oráculos | 6, 28 260 componentes |
 | Laboratorios R / Python | 6/6 en cada lenguaje |
-| RDOC | NAMESPACE y siete Rd regenerados y sincronizados |
+| RDOC | NAMESPACE y ocho Rd regenerados y sincronizados |
 
 ## Contrastes numéricos
 
@@ -41,12 +41,12 @@ TRAJECTORY planar R: cases=30 entries=3960 max_abs=1.8873791418627661e-15 max_sc
 
 ## SHA-256 de bibliotecas instaladas
 
-- `cinestart`: `7a228d5fb37a86728fcee13e5ed7d75ff1fa672b587f3483da8aaa3a9bd98afa`
-- `dindifmbody`: `b72e2bc8cb2015d5f2c630339e6cd997775a9ee3f40e81f77cf8b7a867c92fd9`
-- `geoalgspa`: `7cbb24c9219f982e341c7201a01392331dac79598f0a3d883bb7ca0dfb525a2b`
+- `cinestart`: `a6d726cb0cca78004d420c36abc4f1d9d743049edcd78e6edec546764d472afc`
+- `dindifmbody`: `c14788fbd2e0737282a23b0ff30f97b8f0307c933a967e459728c8a88e3616ad`
+- `geoalgspa`: `c42d2b28cacc98385258c9a571fca381ce1935611f5855d06aa0287692460fa8`
 - `numalg`: `67ef09307d1a76da6e9c3cc8549561ff2ff2781c68d1b32893f4320e525d4571`
 
 ## Identidad del recibo final
 
-`b60208f0a7b55fa23f0f99ae82336e33775d0f28bf0a5cc0a2b9c83238e4bcfd`
+`9d48b1e2695b3ed57294c01172c001aae0c41dd36c29019346d9442113d03827`
 

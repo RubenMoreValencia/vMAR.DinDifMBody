@@ -13,6 +13,14 @@ static void setup(size_t n){for(size_t i=0;i<n;i++){b[i]=(vmar_cin_body){(uint32
 static int build(size_t n){vmar_dmb_detail x;return vmar_dmb_build(b,n,ax,3*n,home,n,p,n,&m,&x);}
 static int run(size_t steps,double h,int method,int integ,double *out,size_t cap){size_t n=m.dim.nv;return vmar_dmb_trajectory(&m,q,n,v,n,tau,n,g,3,ext,6*m.n,0,h,steps,method,integ,out,cap,&d);}
 static int eq(double x,double y,double tol){return isfinite(x)&&fabs(x-y)<=tol*fmax(1.,fabs(y));}
+typedef struct {size_t calls;int reject;int bad_output;} provider_context;
+static int feedback(double t,const double *x,size_t nq,const double *vel,size_t nv,double *effort,size_t ec,double *loads,size_t lc,void *ptr){
+ provider_context *c=ptr;c->calls++;if(c->reject)return c->reject;
+ if(nq!=nv||ec!=nv||lc!=6*m.n||!isfinite(t))return 91;
+ for(size_t i=0;i<nv;i++)effort[i]=4.+x[i]+2.*vel[i];
+ if(c->bad_output&&ec)effort[0]=NAN;
+ memset(loads,0,lc*sizeof(double));return 0;
+}
 int main(int argc,char **argv){if(argc!=2)return 2;int k=atoi(argv[1]),s=0;setup(2);v[0]=2;tau[0]=2.96;const size_t width=21;
  switch(k){
  case 1:{CHECK(build(2)==0);double dx[2]={0};s=vmar_dmb_field(&m,q,1,v,1,tau,1,g,3,NULL,0,VMAR_DMB_FORWARD_ABA,dx,2,&d);CHECK(!s&&eq(dx[0],2,1e-12)&&eq(dx[1],2,1e-12));break;}
@@ -31,6 +39,9 @@ int main(int argc,char **argv){if(argc!=2)return 2;int k=atoi(argv[1]),s=0;setup
   CHECK(build(3)==0);s=run(1,.2,1,2,rows,sizeof rows/sizeof *rows);CHECK(s==VMAR_DMB_NO_UNIQUE&&d.solution==VMAR_DMB_NONUNIQUE&&d.step==0&&d.integrator_status==5&&rows[0]==777);break;
  case 11:{setup(256);for(int i=1;i<256;i++){b[i].parent=0;home[i].to_frame=1;p[i].center[0]=0.;v[i-1]=.001;tau[i-1]=.0004;}CHECK(build(256)==0);s=run(1,.01,1,2,rows,sizeof rows/sizeof *rows);CHECK(!s&&eq(rows[783+1+255],.00102,1e-11));break;}
  case 12:{CHECK(build(1)==0);s=run(2,.1,1,2,rows,sizeof rows/sizeof *rows);CHECK(!s&&eq(rows[36],.2,1e-12)&&rows[36+16]==0);CHECK(build(2)==0);rows[0]=777;s=run(1,.1,1,2,rows,1);CHECK(s==VMAR_DMB_CAPACITY&&rows[0]==777);q[0]=NAN;s=run(1,.1,1,2,rows,sizeof rows/sizeof *rows);CHECK(s==VMAR_DMB_NONFINITE&&rows[0]==777);break;}
+ case 13:{b[1].kind=VMAR_CIN_PRISMATIC;ax[5]=0;ax[3]=1;v[0]=0;CHECK(build(2)==0);provider_context pc={0};vmar_dmb_provider_detail pd;double out[21*2]={0};s=vmar_dmb_trajectory_provider(&m,q,1,v,1,g,3,0,.1,1,VMAR_DMB_FORWARD_ABA,VMAR_DMB_RK4,feedback,&pc,out,42,&pd);CHECK(!s&&pc.calls==6&&pd.provider_calls==6&&pd.provider_status==0);CHECK(eq(out[21+1],.0103458333333333,1e-8)&&eq(out[21+2],.2105166666666667,1e-8));break;}
+ case 14:{b[1].kind=VMAR_CIN_PRISMATIC;ax[5]=0;ax[3]=1;v[0]=0;CHECK(build(2)==0);provider_context pc={.reject=42};vmar_dmb_provider_detail pd;double out[42];for(size_t i=0;i<42;i++)out[i]=777.;s=vmar_dmb_trajectory_provider(&m,q,1,v,1,g,3,0,.1,1,VMAR_DMB_FORWARD_ABA,VMAR_DMB_RK4,feedback,&pc,out,42,&pd);CHECK(s==VMAR_DMB_PROVIDER&&pc.calls==1&&pd.provider_calls==1&&pd.provider_status==42&&out[0]==777.);break;}
+ case 15:{b[1].kind=VMAR_CIN_PRISMATIC;ax[5]=0;ax[3]=1;v[0]=0;CHECK(build(2)==0);provider_context pc={.bad_output=1};vmar_dmb_provider_detail pd;double out[42];for(size_t i=0;i<42;i++)out[i]=777.;s=vmar_dmb_trajectory_provider(&m,q,1,v,1,g,3,0,.1,1,VMAR_DMB_FORWARD_ABA,VMAR_DMB_RK4,feedback,&pc,out,42,&pd);CHECK(s==VMAR_DMB_NONFINITE&&pc.calls==1&&pd.provider_calls==1&&pd.provider_status==0&&out[0]==777.);break;}
  default:return 2;
  }printf("DIF-%02d PASS\n",k);return 0;
 }

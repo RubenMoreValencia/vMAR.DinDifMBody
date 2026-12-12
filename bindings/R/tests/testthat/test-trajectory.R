@@ -23,3 +23,12 @@ test_that("singularity stops trajectory", {
  expect_null(do.call(campo_diferencial,args)$derivada)
  expect_error(do.call(integrar_trayectoria,c(args,list(pasos=1L))),"status=10")
 })
+test_that("stage provider receives feedback at RK4 stages", {
+ args <- args_tray();args$tau <- NULL;seen <- 0L
+ proveedor <- function(t,q,v) {seen <<- seen+1L;list(tau=2.96-.1*q-.05*v,externas=NULL)}
+ x <- do.call(integrar_trayectoria_proveedor,c(args,list(proveedor=proveedor,paso=.1,pasos=1L)))
+ expect_equal(seen,6L);expect_equal(attr(x,"provider_calls"),6)
+ expect_gt(x$v1[2],2);expect_gt(x$q1[2],.2)
+ expect_error(do.call(integrar_trayectoria_proveedor,c(args,list(proveedor=function(...) stop("provider stopped"),pasos=1L))),"provider_calls=1")
+ expect_error(do.call(integrar_trayectoria_proveedor,c(args,list(proveedor=function(...) list(tau=NaN,externas=NULL),pasos=1L))),"status=9")
+})

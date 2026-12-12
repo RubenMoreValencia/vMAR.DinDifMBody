@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 project(dmb_consumer LANGUAGES C)
 set(CMAKE_C_STANDARD 23)
-find_package(vmar_dindifmbody 1.0.0 EXACT CONFIG REQUIRED)
+find_package(vmar_dindifmbody 1.1.0 EXACT CONFIG REQUIRED)
 add_executable(consumer ../consumer.c)
 target_link_libraries(consumer PRIVATE vmar::vmar_dindifmbody m)
 add_executable(consumer_inverse ../consumer_inverse.c)

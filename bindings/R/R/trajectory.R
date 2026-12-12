@@ -79,3 +79,50 @@ integrar_trayectoria <- function(marcos,padres,tipos,ejes,home,propiedades,q,v,t
     "W_articular","W_externa","balance_trabajo","balance_trabajo_escalado")
   as.data.frame(matrix(z$salida,nrow=pasos+1L,byrow=TRUE,dimnames=list(NULL,nombres)))
 }
+
+#' Integrar trayectoria con proveedor de etapa sin estado interno
+#'
+#' El proveedor devuelve una lista con tau y externas para cada evaluación de
+#' Euler/RK4. Debe depender solo del tiempo, q, v y contexto inmutable; el estado
+#' propio de un controlador debe integrarse explícitamente en otra fase.
+#' @inheritParams integrar_trayectoria
+#' @param proveedor Función
+#'   \code{function(t, q, v) list(tau=numeric(nv), externas=NULL o matriz n por 6)}.
+#' @return Data frame de trayectoria; \code{attr(x, "provider_calls")} informa
+#'   cuántas evaluaciones realizó el proveedor.
+#' @export
+integrar_trayectoria_proveedor <- function(marcos,padres,tipos,ejes,home,propiedades,q,v,
+                                             proveedor,gravedad=c(0,0,0),t0=0,paso=.01,
+                                             pasos=100L,metodo="aba",integrador="rk4") {
+  n <- validar_transporte(marcos,padres,tipos,ejes,home,propiedades)
+  nq <- sum(tipos %in% c(1L,2L))
+  vec <- function(x,k) is.numeric(x) && is.null(dim(x)) && length(x)==k
+  if (!is.function(proveedor)) stop("proveedor debe ser una funci\u00f3n")
+  if (!is.numeric(pasos) || length(pasos)!=1L || !is.finite(pasos) || pasos!=trunc(pasos) || pasos<1 || pasos>10000 ||
+      !vec(t0,1L) || !is.finite(t0) || !vec(paso,1L) || !is.finite(paso) || paso<=0) stop("Invalid time grid")
+  pasos <- as.integer(pasos)
+  if (!vec(q,nq) || !vec(v,nq) || !vec(gravedad,3L)) stop("Invalid state dimensions")
+  if (!is.character(metodo) || length(metodo)!=1L || !metodo %in% c("aba","crba") ||
+      !is.character(integrador) || length(integrador)!=1L || !integrador %in% c("euler","rk4")) stop("Invalid method")
+  wrapper <- function(t, q_stage, v_stage) {
+    z <- proveedor(t, q_stage, v_stage)
+    if (!is.list(z) || is.null(z$tau) || !vec(z$tau,nq)) stop("proveedor debe devolver tau de longitud nv")
+    if (is.null(z$externas)) external <- NULL else {
+      if (!is.matrix(z$externas) || !is.numeric(z$externas) || !identical(dim(z$externas),c(as.integer(n),6L))) stop("externas debe ser NULL o matriz n por 6")
+      external <- as.double(t(z$externas))
+    }
+    list(as.double(z$tau),external)
+  }
+  z <- .Call("dmb_r_trajectory_provider_call",as.integer(n),as.integer(marcos),as.integer(padres),
+    as.integer(tipos),as.double(t(ejes)),as.double(t(home)),as.double(t(propiedades)),as.double(q),
+    as.double(v),as.double(gravedad),as.double(t0),as.double(paso),pasos,
+    as.integer(metodo=="aba"),as.integer(if(integrador=="rk4") 2L else 1L),wrapper,
+    PACKAGE="vMAR.DinDifMBody")
+  ancho <- 18L+3L*nq
+  nombres <- c("tiempo",if(nq) c(paste0("q",seq_len(nq)),paste0("v",seq_len(nq)),paste0("a",seq_len(nq))),
+    "T","T_matricial","V","E","dT","dV","dE","P_articular","P_externa","P_gravedad","balance","balance_escalado","diferencia_cinetica_escalada",
+    "W_articular","W_externa","balance_trabajo","balance_trabajo_escalado")
+  out <- as.data.frame(matrix(z$values,nrow=pasos+1L,byrow=TRUE,dimnames=list(NULL,nombres)))
+  attr(out,"provider_calls") <- z$provider_calls
+  out
+}

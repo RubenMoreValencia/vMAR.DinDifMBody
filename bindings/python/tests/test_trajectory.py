@@ -28,3 +28,22 @@ def test_euler_and_root():
     assert z['q1']==pytest.approx(.2) and z['v1']==pytest.approx(2.2)
     x=e.trajectory([1],[-1],[0],[[0,0,0]],[[1,0,0,0,1,0,0,0,1,0,0,0,1,1]],[],[],[],[],steps=1)
     assert last(x)['work_balance']==0 and len(x['columns'])==18
+
+def test_stage_provider_feedback_and_rejection():
+    e=Engine(); seen=[]
+    def provider(t,q,v):
+        seen.append((t,tuple(q),tuple(v)))
+        return [2.96-0.1*q[0]-0.05*v[0]],None
+    z=e.trajectory_provider(*args(),[0],[2],provider,step=.1,steps=1)
+    assert z['provider_calls']==6 and len(seen)==6
+    assert len({(round(t,12),round(q[0],12),round(v[0],12)) for t,q,v in seen})>2
+    assert z['rows'][-1][2]>2
+    def broken(t,q,v): raise RuntimeError('provider stopped')
+    with pytest.raises(RuntimeError,match='provider stopped'):
+        e.trajectory_provider(*args(),[0],[2],broken,step=.1,steps=1)
+
+def test_stage_provider_rejects_nonfinite_outputs():
+    e=Engine()
+    with pytest.raises(PhysicalError) as err:
+        e.trajectory_provider(*args(),[0],[2],lambda t,q,v: ([float('nan')],None),step=.1,steps=1)
+    assert err.value.status==9

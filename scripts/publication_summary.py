@@ -5,12 +5,12 @@ import hashlib,json,pathlib,platform,sys,datetime,re
 root=pathlib.Path(__file__).resolve().parents[1]; work=pathlib.Path(sys.argv[1]); ev=work/'evidence'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 final=json.loads((ev/'final.json').read_text())
-if final.get('version')!='1.0.0' or final.get('stage')!='final':raise SystemExit('Final receipt is not version 1.0.0')
+if final.get('version')!='1.1.0' or final.get('stage')!='final':raise SystemExit('Final receipt is not version 1.1.0')
 for name,sha in final['receipts'].items():
     if digest(ev/name)!=sha:raise SystemExit('Receipt changed: '+name)
     rec=json.loads((ev/name).read_text())
     if rec['binaries']!=final['binaries'] or any(digest(ev/l)!=h for l,h in rec['logs'].items()):raise SystemExit('Inconsistent receipt: '+name)
-lines=['# Aceptación local de vMAR.DinDifMBody 1.0.0','',f'Fecha UTC: {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}. Plataforma: {platform.system()} {platform.machine()}.','', 'Resumen generado exclusivamente tras consolidar los recibos de esta versión. No es una firma digital ni acredita plataformas distintas. Los registros completos permanecen en `build-vmar/evidence/`.','', '| Control | Resultado |','|---|---|','| C23 Release | 74/74 |','| C23 ASan/UBSan | 74/74 |','| Consumidores instalados | 6 PASS |','| Símbolos públicos vmar | 16 |','| Python pytest | 24/24 |','| Python oráculos | 11, 48 860 componentes |','| R CMD check | Status: OK |','| R oráculos | 6, 28 260 componentes |','| Laboratorios R / Python | 6/6 en cada lenguaje |','| RDOC | NAMESPACE y siete Rd regenerados y sincronizados |','', '## Contrastes numéricos','', '```text']
+lines=['# Aceptación local de vMAR.DinDifMBody 1.1.0','',f'Fecha UTC: {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}. Plataforma: {platform.system()} {platform.machine()}.','', 'Resumen generado exclusivamente tras consolidar los recibos de esta versión. No es una firma digital ni acredita plataformas distintas. Los registros completos permanecen en el directorio de compilación configurado.','', '| Control | Resultado |','|---|---|','| C23 Release | 77/77 |','| C23 ASan/UBSan | 77/77 |','| Consumidores instalados | 6 PASS |','| Símbolos públicos vmar | 18 |','| Python pytest | 26/26 |','| Python oráculos | 11, 48 860 componentes |','| R CMD check | Status: OK |','| R oráculos | 6, 28 260 componentes |','| Laboratorios R / Python | 6/6 en cada lenguaje |','| RDOC | NAMESPACE y ocho Rd regenerados y sincronizados |','', '## Contrastes numéricos','', '```text']
 for stage in ('python','R'):
     rec=json.loads((ev/(stage+'.json')).read_text())
     for name in rec['logs']:

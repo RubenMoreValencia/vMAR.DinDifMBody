@@ -138,3 +138,13 @@ int vmar_dmb_trajectory_flat(int n,const int *frames,const int *parents,const in
  s=vmar_dmb_trajectory(&m,q,(size_t)qc,v,(size_t)vc,tau,(size_t)tc,g,(size_t)gc,ext,(size_t)ec,t0,h,(size_t)steps,(vmar_dmb_forward_method)method,(vmar_dmb_integrator)integrator,out,(size_t)oc,&d);
  diag[0]=d.dynamic.body==SIZE_MAX?-1:(int)d.dynamic.body;diag[1]=d.dynamic.entry==SIZE_MAX?-1:(int)d.dynamic.entry;diag[2]=d.dynamic.cin;diag[3]=d.dynamic.geo;diag[4]=d.dynamic.numalg;diag[5]=d.step==SIZE_MAX?-1:(int)d.step;diag[6]=d.solution;diag[7]=d.integrator_status;return s;
 }
+
+int vmar_dmb_trajectory_provider_flat(int n,const int *frames,const int *parents,const int *kinds,const double *axes,int axes_c,const double *home,int hc,const double *props,int pc,const double *q,int qc,const double *v,int vc,const double *g,int gc,double t0,double h,int steps,int method,int integrator,vmar_dmb_effort_provider provider,void *context,double *out,int oc,int diag[8],size_t *provider_calls,int *provider_status){
+ if(!diag||!provider_calls||!provider_status)return VMAR_DMB_ARGUMENT;
+ diag[0]=diag[1]=diag[5]=diag[6]=-1;diag[2]=diag[3]=diag[4]=diag[7]=0;*provider_calls=0;*provider_status=0;
+ if(qc<0||vc<0||gc<0||steps<=0||oc<0||!provider)return VMAR_DMB_ARGUMENT;
+ vmar_dmb_model m;int s=decode_model(n,frames,parents,kinds,axes,axes_c,home,hc,props,pc,&m,diag);if(s)return s;
+ vmar_dmb_provider_detail d;
+ s=vmar_dmb_trajectory_provider(&m,q,(size_t)qc,v,(size_t)vc,g,(size_t)gc,t0,h,(size_t)steps,(vmar_dmb_forward_method)method,(vmar_dmb_integrator)integrator,provider,context,out,(size_t)oc,&d);
+ diag[0]=d.trajectory.dynamic.body==SIZE_MAX?-1:(int)d.trajectory.dynamic.body;diag[1]=d.trajectory.dynamic.entry==SIZE_MAX?-1:(int)d.trajectory.dynamic.entry;diag[2]=d.trajectory.dynamic.cin;diag[3]=d.trajectory.dynamic.geo;diag[4]=d.trajectory.dynamic.numalg;diag[5]=d.trajectory.step==SIZE_MAX?-1:(int)d.trajectory.step;diag[6]=d.trajectory.solution;diag[7]=d.trajectory.integrator_status;*provider_calls=d.provider_calls;*provider_status=d.provider_status;return s;
+}

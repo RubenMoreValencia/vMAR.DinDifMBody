@@ -5,15 +5,17 @@ The release manifest updates only these generated documentation paths.
 """
 from pathlib import Path
 import hashlib
+import os
 import re
 import sys
 
 root=Path(__file__).resolve().parents[1]
 source=root/'bindings/R'
 stage=Path(sys.argv[1]).resolve()
-if stage != (root/'build-vmar/R-src').resolve():
-    raise SystemExit('Expected checked source under build-vmar/R-src')
-rd=['construir_modelo_fisico','dinamica_inversa','operadores_dinamicos','dinamica_directa','energia_dinamica','campo_diferencial','integrar_trayectoria']
+expected_stage=(Path(os.environ.get('VMAR_BUILD_DIR', root/'build-vmar')).resolve()/'R-src')
+if stage != expected_stage:
+    raise SystemExit('Expected checked source under VMAR_BUILD_DIR/R-src')
+rd=['construir_modelo_fisico','dinamica_inversa','operadores_dinamicos','dinamica_directa','energia_dinamica','campo_diferencial','integrar_trayectoria','integrar_trayectoria_proveedor']
 files=['NAMESPACE']+['man/'+x+'.Rd' for x in rd]
 manifest=root/'SHA256SUMS'
 lines=manifest.read_text(encoding='utf8').splitlines()
@@ -27,7 +29,7 @@ for name in files:
     updates[name]=data
 # Preserve all scientific/source metadata; update only generator-version fields.
 desc=(source/'DESCRIPTION').read_text(encoding='utf8');gen=(stage/'DESCRIPTION').read_text(encoding='utf8')
-if not re.search(r'^Version: 1\.0\.0$',gen,re.M):raise SystemExit('Wrong staged version')
+if not re.search(r'^Version: 1\.1\.0$',gen,re.M):raise SystemExit('Wrong staged version')
 for field in ('RoxygenNote','Config/roxygen2/version'):
     match=re.search(r'^'+re.escape(field)+r':[^\n]*$',gen,re.M)
     if match:
@@ -38,12 +40,15 @@ updates['DESCRIPTION']=desc.encode('utf8')
 # Validate all target paths first; refuse to overwrite local edits or a wrong manifest.
 for name,data in updates.items():
     path='bindings/R/'+name
-    old=(root/path).read_bytes()
-    if path not in entries or sha(old)!=entries[path]:raise SystemExit('Unexpected local edit: '+path)
+    current=root/path
+    if path in entries:
+        if not current.is_file() or sha(current.read_bytes())!=entries[path]:raise SystemExit('Unexpected local edit: '+path)
+    elif current.exists():
+        raise SystemExit('Unmanifested local file: '+path)
     entries[path]=sha(data)
 # No content outside the explicit allowlist is altered or blessed.
 for name,data in updates.items():
     dst=source/name; tmp=dst.with_name(dst.name+'.tmp');tmp.write_bytes(data);tmp.replace(dst)
 tmp=manifest.with_name('SHA256SUMS.tmp');tmp.write_text(''.join(entries[name]+'  '+name+'\n' for name in sorted(entries)),encoding='utf8');tmp.replace(manifest)
 for name in sorted(updates): print(entries['bindings/R/'+name]+'  bindings/R/'+name)
-print('RDOC publication sync PASS: NAMESPACE, 7 Rd, generator metadata; manifest refreshed')
+print('RDOC publication sync PASS: NAMESPACE, 8 Rd, generator metadata; manifest refreshed')

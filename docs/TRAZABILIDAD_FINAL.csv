@@ -14,3 +14,5 @@ FINAL-04,laboratorios,examples/labs/run_labs.py y run_labs.R,LAB-01 a LAB-06,exa
 FINAL-05,documentacion,bindings/R/R y docs,scripts/sync_r_docs.py,reference/run_in_RStudio.R,7 Rd y NAMESPACE regenerados tras R check
 FINAL-06,distribucion,SHA256SUMS,verificacion de manifiesto,docs/PUBLICACION.md,sin binarios ni historicos de despliegue
 FINAL-07,publicacion,GitHub Desktop,revision del autor,docs/PUBLICACION.md,accion exclusiva del investigador
+
+DMB-H01,Proveedor de esfuerzo y carga por etapa,include/vmar_dindifmbody/trajectory.h;src/trajectory.c;bindings,tests/test_trajectory.c;binding tests,C23 Python R + atomicidad y contador,pendiente aceptación 1.1.0

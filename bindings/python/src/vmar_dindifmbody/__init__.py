@@ -3,7 +3,7 @@ import ctypes as C
 import os
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 class PhysicalError(ValueError):
     def __init__(self, status, detail):
@@ -40,6 +40,11 @@ class Engine:
         self._trajectory = self._lib.vmar_dmb_trajectory_flat
         self._trajectory.argtypes = [C.c_int,I,I,I,D,C.c_int,D,C.c_int,D,C.c_int] + [D,C.c_int]*5 + [C.c_double,C.c_double,C.c_int,C.c_int,C.c_int,D,C.c_int,I]
         self._trajectory.restype = C.c_int
+        Provider = C.CFUNCTYPE(C.c_int,C.c_double,D,C.c_size_t,D,C.c_size_t,D,C.c_size_t,D,C.c_size_t,C.c_void_p)
+        self._Provider = Provider
+        self._trajectory_provider = self._lib.vmar_dmb_trajectory_provider_flat
+        self._trajectory_provider.argtypes = [C.c_int,I,I,I,D,C.c_int,D,C.c_int,D,C.c_int,D,C.c_int,D,C.c_int,D,C.c_int,C.c_double,C.c_double,C.c_int,C.c_int,C.c_int,Provider,C.c_void_p,D,C.c_int,I,C.POINTER(C.c_size_t),I]
+        self._trajectory_provider.restype = C.c_int
 
     def build(self, frames, parents, kinds, axes, home, properties):
         """Body indices zero-based; -1 root/fixed offset. Rows axes3/home14/props15.
@@ -215,3 +220,42 @@ class Engine:
         if status: raise PhysicalError(status,diag)
         cols=['time']+[f'{name}{i+1}' for name in ('q','v','a') for i in range(nv)]+['kinetic','kinetic_matrix','potential','total','dkinetic','dpotential','dtotal','joint_power','external_power','gravity_power','balance','balance_scaled','kinetic_scaled','joint_work','external_work','work_balance','work_balance_scaled']
         return dict(columns=cols,rows=[list(out[i*width:(i+1)*width]) for i in range(steps+1)])
+
+    def trajectory_provider(self, frames, parents, kinds, axes, home, properties, q, v, provider,
+                           gravity=(0.,0.,0.), t0=0., step=.01, steps=100,
+                           method="aba", integrator="rk4"):
+        """Integrate with a pure provider(t, q, v) returning (tau, external).
+        external is None or n rows of six local angular-linear wrench values.
+        The provider may be called repeatedly at the same state for output rows.
+        """
+        if not callable(provider): raise TypeError("provider must be callable")
+        if type(steps) is not int or not 1<=steps<=10000: raise ValueError("steps must be integer 1..10000")
+        if method not in ('aba','crba') or integrator not in ('euler','rk4'): raise ValueError('invalid method or integrator')
+        n,f,par,k,ax,h,p,pc=self._transport(frames,parents,kinds,axes,home,properties)
+        nv=sum(x in (1,2) for x in kinds)
+        def vec(xs,count):
+            if len(xs)!=count: raise ValueError(f'expected vector length {count}')
+            return (C.c_double*count)(*xs)
+        q,v,g=vec(q,nv),vec(v,nv),vec(gravity,3)
+        callback_error=[]
+        def invoke(t,qp,nq,vp,nvc,tp,nt,ep,ne,context):
+            try:
+                effort,loads=provider(t,list(qp[:nq]),list(vp[:nvc]))
+                if len(effort)!=nt: raise ValueError(f"provider tau must have length {nt}")
+                for i,value in enumerate(effort): tp[i]=value
+                if loads is not None:
+                    if len(loads)!=n or any(len(row)!=6 for row in loads): raise ValueError(f"provider external must be {n} x 6 or None")
+                    flat=[value for row in loads for value in row]
+                    for i,value in enumerate(flat): ep[i]=value
+                return 0
+            except BaseException as exc:
+                callback_error.append(exc)
+                return 1
+        cb=self._Provider(invoke)
+        width=18+3*nv;out=(C.c_double*((steps+1)*width))();diag=(C.c_int*8)();calls=C.c_size_t();provider_status=C.c_int()
+        status=self._trajectory_provider(n,f,par,k,ax,len(ax),h,len(h),p,pc,q,nv,v,nv,g,3,t0,step,steps,int(method=='aba'),2 if integrator=='rk4' else 1,cb,None,out,len(out),diag,C.byref(calls),C.byref(provider_status))
+        if status:
+            if callback_error: raise callback_error[0]
+            raise PhysicalError(status,tuple(diag)+(calls.value,provider_status.value))
+        cols=['time']+[f'{name}{i+1}' for name in ('q','v','a') for i in range(nv)]+['kinetic','kinetic_matrix','potential','total','dkinetic','dpotential','dtotal','joint_power','external_power','gravity_power','balance','balance_scaled','kinetic_scaled','joint_work','external_work','work_balance','work_balance_scaled']
+        return dict(columns=cols,rows=[list(out[i*width:(i+1)*width]) for i in range(steps+1)],provider_calls=calls.value)

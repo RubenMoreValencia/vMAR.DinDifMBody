@@ -4,7 +4,7 @@ title: "vMAR.DinDifMBody: Multibody dynamics and differential simulation"
 authors:
   - family-names: "More Valencia"
     given-names: "Rubén Alexander"
-version: 1.0.0
+version: 1.1.0
 license: MIT
 type: software
 repository-code: "https://github.com/RubenMoreValencia/vMAR.DinDifMBody"

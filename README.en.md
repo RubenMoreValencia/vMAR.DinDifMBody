@@ -1,17 +1,17 @@
-# vMAR.DinDifMBody 1.0.0
+# vMAR.DinDifMBody 1.1.0 — DMB-H01 candidate
 
 **Native multibody dynamics and differential simulation · DSNeuralRNAS philosophy**  
 Rubén Alexander More Valencia · 2026 · MIT · [Español](README.md)
 
 A C23 scientific engine for fixed-root articulated trees: physical representation and spatial inertia, recursive Newton–Euler inverse dynamics (RNEA), composite-rigid-body mass matrix (CRBA), forward dynamics via CRBA–Cholesky or articulated-body algorithm (ABA), energy and power diagnostics, and time integration using the original vMAR `vmar_step` (explicit Euler / classical RK4). R and Python bindings call the native engine; no mathematical fallback is provided.
 
-**Status:** 1.0.0 has completed local technical acceptance on macOS (Darwin x86_64), as recorded in the [acceptance summary](evidence/LOCAL_ACCEPTANCE.md), and native/Python validation on Linux. Source code is available in the [public repository](https://github.com/RubenMoreValencia/vMAR.DinDifMBody). Technical acceptance and a tagged release are distinct; see [validation evidence](evidence/STATUS.md) and [releases](https://github.com/RubenMoreValencia/vMAR.DinDifMBody/releases).
+**Status:** 1.0.0 retains its accepted baseline. For candidate 1.1.0, the investigator reported C23 PASS (77/77 Release and 77/77 ASan/UBSan, six consumers) and R PASS (R CMD check: Status: OK, oracles and six labs); Python and final consolidation remain pending. Therefore 1.1.0 is still a candidate and must not yet be tagged or published as a release. See the [candidate status](docs/ESTADO_CANDIDATO_1.1.0.md), [acceptance sequence](docs/ACEPTACION_DMB_H01.md), and [GitHub Desktop publication guide](docs/PUBLICACION.md). Source code is available in the [public repository](https://github.com/RubenMoreValencia/vMAR.DinDifMBody).
 
 Here, **differential** refers to ordinary differential equations (ODEs) and time integration of multibody systems, not automatic differentiation or *differentiable physics*. JVPs, VJPs and automatic trajectory gradients are not provided.
 
 ## Scope and architecture
 
-Fixed root, acyclic tree, 1–256 bodies, 0–255 scalar coordinates, fixed/revolute/prismatic joints, nq=nv, SI, angular-linear spatial order. World-frame uniform gravity; body-local external wrenches. Singular physical models can be observed, but a nonunique/unresolved forward solution cannot be integrated. No closed loops, floating base, contact, DAE, adaptive time stepping or closed-loop control. See [scientific fundamentals](docs/FUNDAMENTOS_CIENTIFICOS.md), [current API/ABI](docs/API_ABI_1.0.0.md), and [scope](docs/ALCANCE_Y_LIMITES.md).
+Fixed root, acyclic tree, 1–256 bodies, 0–255 scalar coordinates, fixed/revolute/prismatic joints, nq=nv, SI, angular-linear spatial order. World-frame uniform gravity; body-local external wrenches. Singular physical models can be observed, but a nonunique/unresolved forward solution cannot be integrated. No closed loops, floating base, contact, DAE, adaptive time stepping or stateful controller. Candidate 1.1.0 adds memoryless stage providers that compute effort and external loads from t, q and v. See [scientific fundamentals](docs/FUNDAMENTOS_CIENTIFICOS.md), [candidate API/ABI 1.1.0](docs/API_ABI_1.1.0.md), and [scope](docs/ALCANCE_Y_LIMITES.md).
 
 ## Build and validation
 
@@ -47,7 +47,7 @@ bash scripts/validar.sh python
 bash scripts/validar.sh final
 ```
 
-The R gate regenerates seven Rd files and NAMESPACE, checks and installs the package, executes reference oracles and all six R labs, then synchronizes only generated help files and generator metadata into the publication source. Python installs and tests the binding, independent oracles and six application labs. All three receipts must identify the same installed libraries. The [published local acceptance summary](evidence/LOCAL_ACCEPTANCE.md) records the macOS 1.0.0 acceptance. A fresh local run generates its own summary from actual logs, while full build artifacts and private paths remain under ignored `build-vmar/`. On upgrades from earlier candidates, the native gate archives only known legacy candidate files under ignored `build-vmar/attempts/publication-legacy-*`. It does not delete their contents or touch `.git`. On a new installation, tool setup may require access to pip. No additional mathematics runtime is required.
+The R gate regenerates eight Rd files and NAMESPACE, checks and installs the package, executes reference oracles and all six R labs, then synchronizes generated help files and generator metadata into the publication source. Python installs and tests the binding, independent oracles and six application labs. All three receipts must identify the same installed libraries. The [published local acceptance summary](evidence/LOCAL_ACCEPTANCE.md) records the macOS 1.0.0 baseline; 1.1.0 remains a candidate until its own native, Python and R receipts pass. Set `VMAR_DEPS` to the directory containing the three pinned dependency repositories and `VMAR_BUILD_DIR` to a dedicated validation folder, then use the same values in Terminal and RStudio. On a new installation, tool setup may require access to pip. No additional mathematics runtime is required.
 
 ## Examples and scientific documentation
 
@@ -57,10 +57,15 @@ bash scripts/validar.sh labs-python
 ```
 
 - [Six labs](examples/labs/README.md) and [Jupyter notebook](examples/labs/MP_F5_Final.ipynb).
-- [Current API/ABI 1.0.0](docs/API_ABI_1.0.0.md), [scientific foundations](docs/FUNDAMENTOS_CIENTIFICOS.md), [formal references](docs/REFERENCIAS.md), [BibTeX](docs/references.bib).
+- [API/ABI 1.1.0 candidate](docs/API_ABI_1.1.0.md), [scientific foundations](docs/FUNDAMENTOS_CIENTIFICOS.md), [formal references](docs/REFERENCIAS.md), [BibTeX](docs/references.bib).
+- [DMB-H01 acceptance sequence](docs/ACEPTACION_DMB_H01.md) (Spanish; macOS stages).
 - [Traceability matrix](docs/TRAZABILIDAD_FINAL.csv), [reproducibility](docs/REPRODUCIBILIDAD.md), [limitations](docs/ALCANCE_Y_LIMITES.md), [publication guide](docs/PUBLICACION.md).
 - [Evidence](evidence/STATUS.md), [changelog](CHANGELOG.md), [citation metadata](CITATION.cff).
 
 ![Native pendulum trajectories and work balance](docs/figures/pendulum.png)
+
+The DMB-H01 stage provider reads each integrator stage state and returns effort and external loads to the native integrator:
+
+![DMB-H01 stage provider flow diagram](docs/figures/dmb-h01-stage-provider.svg)
 
 The 1.0.0 contribution is the modular integration and reproducible implementation of established algorithms, not a claim to have invented RNEA, CRBA, ABA, or RK4. Cite the software and the relevant mathematical literature. Source distribution under MIT; the vendored vMAR core retains its own MIT notice. No software DOI has been assigned. Cite the inspected commit or the release tag once the author publishes it.

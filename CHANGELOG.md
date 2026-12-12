@@ -1,5 +1,13 @@
 # Historial de versiones
 
+## 1.1.0 — candidata MP-F5-G / DMB-H01
+- API aditiva para proveer esfuerzos y cargas externas en cada etapa Euler/RK4 mediante (t, q, v) y contexto.
+- Conserva ABI 1000 y las funciones/estructuras de 1.0.0; agrega dos símbolos C.
+- Añade bindings Python y R, pruebas de realimentación sin estado interno, conteo de llamadas y rechazo atómico.
+- DMB-H02–04 quedan condicionados; no se incorporan controladores PD/PID, LQR/MPC, optimización ni contacto.
+- Estado de aceptación (2026-12-12): C23 y R PASS reportados por el investigador; Python y consolidación final pendientes. Continúa como candidata, sin tag ni release.
+
+
 ## 1.0.0 — MP-F5-Final (aceptación técnica completada)
 - Núcleo científico A–F preservado byte a byte respecto a 0.7.0; sin nuevas capacidades dinámicas.
 - Versión y ABI 1000; SOVERSION 1; consumidores y wrappers coherentes; 16 símbolos públicos.

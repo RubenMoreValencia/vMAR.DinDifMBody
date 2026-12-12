@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-WORK="$ROOT/build-vmar"
+WORK="${VMAR_BUILD_DIR:-$ROOT/build-vmar}"
 E="$WORK/evidence"; PREFIX="$WORK/install"
 DEPS="$(cd "${VMAR_DEPS:-$ROOT/..}" && pwd)"
 export VMAR_PREFIX="$PREFIX" CC="${CC:-clang}" VMAR_BUILD_DIR="$WORK"
@@ -34,7 +34,13 @@ prepare_deps(){
  mkdir -p "$WORK/sources" "$PREFIX"
  : > "$E/source-provenance.log"
  while read -r name version commit url; do
-  src="$DEPS/vMAR.$name"; dst="$WORK/sources/vMAR.$name"
+  case "$name" in
+   NumAlg) src="${VMAR_NUMALG_SOURCE:-$DEPS/vMAR.NumAlg}";;
+   GeoAlgSpa) src="${VMAR_GEOALGSPA_SOURCE:-$DEPS/vMAR.GeoAlgSpa}";;
+   CinEstArt) src="${VMAR_CINESTART_SOURCE:-$DEPS/vMAR.CinEstArt}";;
+  esac
+  dst="$WORK/sources/vMAR.$name"
+  [ -d "$src" ] || { echo "Missing $name source: $src (set VMAR_${name^^}_SOURCE)" >&2; exit 2; }
   if [ -e "$src/.git" ]; then
    git -C "$src" cat-file -e "$commit^{commit}"
    mkdir "$dst"; git -C "$src" archive "$commit" | tar -xf - -C "$dst"
@@ -65,7 +71,7 @@ case "${1:-}" in
   # Archive the previous version locally, preserving pinned dependencies and all user paths.
   previous=""
   if [ -f "$WORK/release/CMakeCache.txt" ]; then previous=$(sed -n 's/^CMAKE_PROJECT_VERSION:STATIC=//p' "$WORK/release/CMakeCache.txt"); fi
-  if [ -n "$previous" ] && [ "$previous" != 1.0.0 ]; then
+  if [ -n "$previous" ] && [ "$previous" != 1.1.0 ]; then
    history=$(mktemp -d "$WORK/attempts/version-${previous}-XXXXXX")
    for f in "$E"/*; do if [ -f "$f" ]; then cp -p "$f" "$history/"; fi; done
    for f in "$WORK"/vMAR.DinDifMBody_*.tar.gz; do if [ -f "$f" ]; then cp -p "$f" "$history/"; fi; done
